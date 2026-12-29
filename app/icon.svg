@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Background: Ink black rounded badge with subtle dot grid -->
+  <rect width="512" height="512" rx="108" fill="#0D0D0D"/>
+  <g fill="#FFFFFF" fill-opacity="0.09">
+    <circle cx="64" cy="64" r="4"/><circle cx="128" cy="64" r="4"/><circle cx="192" cy="64" r="4"/><circle cx="256" cy="64" r="4"/><circle cx="320" cy="64" r="4"/><circle cx="384" cy="64" r="4"/><circle cx="448" cy="64" r="4"/>
+    <circle cx="64" cy="128" r="4"/><circle cx="448" cy="128" r="4"/>
+    <circle cx="64" cy="192" r="4"/><circle cx="448" cy="192" r="4"/>
+    <circle cx="64" cy="256" r="4"/><circle cx="448" cy="256" r="4"/>
+    <circle cx="64" cy="320" r="4"/><circle cx="448" cy="320" r="4"/>
+    <circle cx="64" cy="384" r="4"/><circle cx="448" cy="384" r="4"/>
+    <circle cx="64" cy="448" r="4"/><circle cx="128" cy="448" r="4"/><circle cx="192" cy="448" r="4"/><circle cx="256" cy="448" r="4"/><circle cx="320" cy="448" r="4"/><circle cx="384" cy="448" r="4"/><circle cx="448" cy="448" r="4"/>
+  </g>
+
+  <!-- Outer dynamic comic arcs -->
+  <path d="M124 344C90 278 108 188 176 138C204 118 236 108 268 108" stroke="#00E5C3" stroke-width="22" stroke-linecap="round"/>
+  <path d="M388 170C424 236 404 330 336 378C304 400 268 410 232 406" stroke="#FFE500" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- Hard offset brutalist shadow of the geometric 'A' -->
+  <polygon points="274,82 146,438 228,438 256,356 322,356 350,438 430,438 302,82" fill="#000000" fill-opacity="0.55"/>
+
+  <!-- Main geometric 'A' left blade (Cobalt) -->
+  <polygon points="256,66 118,424 202,424 282,196 256,66" fill="#3B5BFF" stroke="#0D0D0D" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Highlight strip on left blade -->
+  <polygon points="244,126 150,378 174,378 254,166" fill="#FFFDF5" fill-opacity="0.24"/>
+
+  <!-- Main geometric 'A' right blade (Hot Coral Pink) -->
+  <polygon points="256,66 286,196 346,424 416,424 294,66" fill="#FF4D8D" stroke="#0D0D0D" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Subtle comic highlight on right blade -->
+  <polygon points="282,112 372,390 392,390 296,112" fill="#FFFDF5" fill-opacity="0.2"/>
+
+  <!-- Acid Lime Git Branch Merge Graph slicing through the A -->
+  <path d="M174 306H256C292 306 306 276 318 242C325 224 338 216 360 216" stroke="#0D0D0D" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M174 306H256C292 306 306 276 318 242C325 224 338 216 360 216" stroke="#C6FF00" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Secondary downward commit leg -->
+  <path d="M256 306V380" stroke="#0D0D0D" stroke-width="34" stroke-linecap="round"/>
+  <path d="M256 306V380" stroke="#C6FF00" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- 3 bold Git commit nodes -->
+  <circle cx="174" cy="306" r="24" fill="#FFE500" stroke="#0D0D0D" stroke-width="10"/>
+  <circle cx="174" cy="306" r="7" fill="#0D0D0D"/>
+
+  <circle cx="360" cy="216" r="26" fill="#C6FF00" stroke="#0D0D0D" stroke-width="10"/>
+  <circle cx="360" cy="216" r="8" fill="#0D0D0D"/>
+
+  <circle cx="256" cy="380" r="24" fill="#00E5C3" stroke="#0D0D0D" stroke-width="10"/>
+  <circle cx="256" cy="380" r="7" fill="#0D0D0D"/>
+
+  <!-- Punchy lightning bolt crest at apex -->
+  <path d="M268 48L244 106H268L252 154L296 92H270L288 48Z" fill="#FFE500" stroke="#0D0D0D" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- Sharp comic star accent -->
+  <path d="M114 118L122 140L144 148L122 156L114 178L106 156L84 148L106 140Z" fill="#C6FF00" stroke="#0D0D0D" stroke-width="5" stroke-linejoin="round"/>
+</svg>
