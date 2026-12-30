@@ -104,7 +104,17 @@ h1, h2, h3, .font-display {
   .animate-float-reaction,
   .animate-pulse-ring,
   .animate-text-fall,
-  .animate-cursor-blink {
+  .animate-cursor-blink,
+  .animate-box-left,
+  .animate-box-right,
+  .animate-box-up,
+  .animate-box-down,
+  .animate-box-spin,
+  .animate-ribbon-left,
+  .animate-ribbon-right,
+  .animate-drift-a,
+  .animate-drift-b,
+  .animate-beat-pulse {
     animation: none !important;
   }
 }

@@ -89,6 +89,51 @@ const config: Config = {
           "0%, 49%": { opacity: "1" },
           "50%, 100%": { opacity: "0" },
         },
+        boxFlyLeft: {
+          "0%": { opacity: "0", transform: "translate3d(-90px, 0, 0) rotate(-4deg) scale(0.9)" },
+          "70%": { opacity: "1", transform: "translate3d(8px, 0, 0) rotate(1deg) scale(1.02)" },
+          "100%": { opacity: "1", transform: "translate3d(0, 0, 0) rotate(0deg) scale(1)" },
+        },
+        boxFlyRight: {
+          "0%": { opacity: "0", transform: "translate3d(90px, 0, 0) rotate(4deg) scale(0.9)" },
+          "70%": { opacity: "1", transform: "translate3d(-8px, 0, 0) rotate(-1deg) scale(1.02)" },
+          "100%": { opacity: "1", transform: "translate3d(0, 0, 0) rotate(0deg) scale(1)" },
+        },
+        boxFlyUp: {
+          "0%": { opacity: "0", transform: "translate3d(0, 72px, 0) scale(0.92)" },
+          "70%": { opacity: "1", transform: "translate3d(0, -6px, 0) scale(1.02)" },
+          "100%": { opacity: "1", transform: "translate3d(0, 0, 0) scale(1)" },
+        },
+        boxFlyDown: {
+          "0%": { opacity: "0", transform: "translate3d(0, -72px, 0) scale(0.92)" },
+          "70%": { opacity: "1", transform: "translate3d(0, 6px, 0) scale(1.02)" },
+          "100%": { opacity: "1", transform: "translate3d(0, 0, 0) scale(1)" },
+        },
+        boxSpinIn: {
+          "0%": { opacity: "0", transform: "scale(0.55) rotate(-14deg)" },
+          "68%": { opacity: "1", transform: "scale(1.05) rotate(2deg)" },
+          "100%": { opacity: "1", transform: "scale(1) rotate(0deg)" },
+        },
+        ribbonLeft: {
+          "0%": { transform: "translate3d(0%, 0, 0)" },
+          "100%": { transform: "translate3d(-50%, 0, 0)" },
+        },
+        ribbonRight: {
+          "0%": { transform: "translate3d(-50%, 0, 0)" },
+          "100%": { transform: "translate3d(0%, 0, 0)" },
+        },
+        driftBlock: {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) rotate(-8deg)" },
+          "50%": { transform: "translate3d(28px, -22px, 0) rotate(6deg)" },
+        },
+        driftBlockRev: {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) rotate(8deg)" },
+          "50%": { transform: "translate3d(-30px, 24px, 0) rotate(-6deg)" },
+        },
+        beatPulse: {
+          "0%, 100%": { transform: "scale(1)", opacity: "0.24" },
+          "50%": { transform: "scale(1.16)", opacity: "0.42" },
+        },
       },
       animation: {
         marquee: "marquee 24s linear infinite",
@@ -107,6 +152,16 @@ const config: Config = {
         "pulse-ring": "pulseRing 2.1s infinite",
         "text-fall": "textFall 0.58s cubic-bezier(0.22, 1.2, 0.36, 1) both",
         "cursor-blink": "cursorBlink 0.9s steps(1, end) infinite",
+        "box-left": "boxFlyLeft 0.56s cubic-bezier(0.18, 1.05, 0.3, 1) both",
+        "box-right": "boxFlyRight 0.56s cubic-bezier(0.18, 1.05, 0.3, 1) both",
+        "box-up": "boxFlyUp 0.54s cubic-bezier(0.18, 1.05, 0.3, 1) both",
+        "box-down": "boxFlyDown 0.54s cubic-bezier(0.18, 1.05, 0.3, 1) both",
+        "box-spin": "boxSpinIn 0.58s cubic-bezier(0.2, 1.15, 0.32, 1) both",
+        "ribbon-left": "ribbonLeft 16s linear infinite",
+        "ribbon-right": "ribbonRight 19s linear infinite",
+        "drift-a": "driftBlock 7.5s ease-in-out infinite",
+        "drift-b": "driftBlockRev 9s ease-in-out infinite",
+        "beat-pulse": "beatPulse 1.9s ease-in-out infinite",
       },
     },
   },
