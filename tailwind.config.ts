@@ -134,6 +134,22 @@ const config: Config = {
           "0%, 100%": { transform: "scale(1)", opacity: "0.24" },
           "50%": { transform: "scale(1.16)", opacity: "0.42" },
         },
+        barGrowX: {
+          "0%": { transform: "scaleX(0)" },
+          "100%": { transform: "scaleX(1)" },
+        },
+        stripeMove: {
+          "0%": { backgroundPosition: "0 0" },
+          "100%": { backgroundPosition: "40px 0" },
+        },
+        eyeCatch: {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.035)" },
+        },
+        floatChip: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-4px)" },
+        },
       },
       animation: {
         marquee: "marquee 24s linear infinite",
@@ -162,6 +178,10 @@ const config: Config = {
         "drift-a": "driftBlock 7.5s ease-in-out infinite",
         "drift-b": "driftBlockRev 9s ease-in-out infinite",
         "beat-pulse": "beatPulse 1.9s ease-in-out infinite",
+        "bar-grow-x": "barGrowX 0.85s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "stripe-move": "stripeMove 1.1s linear infinite",
+        "eye-catch": "eyeCatch 2.6s ease-in-out infinite",
+        "float-chip": "floatChip 2.8s ease-in-out infinite",
       },
     },
   },

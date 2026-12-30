@@ -88,6 +88,45 @@ h1, h2, h3, .font-display {
   border-radius: 6px;
 }
 
+.candy-bar {
+  background-image: linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.28) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.28) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 20px 20px;
+}
+
+.gloss-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.gloss-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.26) 48%,
+    transparent 65%
+  );
+  transform: translateX(-130%) skewX(-20deg);
+  animation: shimmerSweep 3.4s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  55%, 100% { transform: translateX(220%) skewX(-20deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-card-pop,
@@ -114,7 +153,12 @@ h1, h2, h3, .font-display {
   .animate-ribbon-right,
   .animate-drift-a,
   .animate-drift-b,
-  .animate-beat-pulse {
+  .animate-beat-pulse,
+  .animate-bar-grow-x,
+  .animate-stripe-move,
+  .animate-eye-catch,
+  .animate-float-chip,
+  .gloss-sheen::after {
     animation: none !important;
   }
 }

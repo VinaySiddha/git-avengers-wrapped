@@ -440,7 +440,7 @@ export function WrappedDeck({
             {/* USER'S REAL PROFILE PICTURE with tiny Hero Emblem badge */}
             <div className="flex items-center gap-2.5">
               <div className="relative h-10 w-10 shrink-0">
-                <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border-2 border-ink bg-white font-display text-xs font-bold text-ink shadow-brut-sm">
+                <div className="animate-pulse-ring grid h-10 w-10 place-items-center overflow-hidden rounded-full border-2 border-ink bg-white font-display text-xs font-bold text-ink shadow-brut-sm">
                   {data.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -592,6 +592,18 @@ export function WrappedDeck({
               <p className="mt-3 font-mono text-sm font-bold tracking-wider text-yellowPop sm:text-base">
                 <TypewriterText text={`@${data.username} · ${data.year}`} speed={35} delay={220} />
               </p>
+              <div className="mx-auto mt-5 flex w-fit animate-box-up items-center gap-1 rounded-xl border-2 border-limePop bg-black/50 p-2" style={{ animationDelay: "360ms" }}>
+                {Array.from({ length: 12 }, (_, i) => (
+                  <span
+                    key={i}
+                    className="h-3 w-3 animate-eye-catch rounded-[3px]"
+                    style={{
+                      backgroundColor: ["#00E5C3", "#C6FF00", "#FFE500", "#FF4D8D"][i % 4],
+                      animationDelay: `${i * 120}ms`,
+                    }}
+                  />
+                ))}
+              </div>
             </div>
           )}
 
@@ -617,8 +629,8 @@ export function WrappedDeck({
               </div>
 
               <span
-                className="inline-block -rotate-1 rounded-md border-2 border-ink px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest shadow-brut-sm"
-                style={{ backgroundColor: hero.accent, color: hero.badgeText }}
+                className="gloss-sheen inline-block animate-box-right -rotate-1 rounded-md border-2 border-ink px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest shadow-brut-sm"
+                style={{ backgroundColor: hero.accent, color: hero.badgeText, animationDelay: "120ms" }}
               >
                 <ScrambleText
                   text={`${
@@ -637,7 +649,7 @@ export function WrappedDeck({
               <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.94] sm:text-6xl">
                 <FallingText text={hero.name} by="char" delay={90} step={42} className="justify-center" />
               </h2>
-              <p className="mx-auto mt-4 min-h-[60px] max-w-md animate-box-up rounded-xl border-[3px] border-ink bg-white px-4 py-3 text-sm font-bold leading-snug text-ink shadow-brut-sm" style={{ animationDelay: "220ms" }}>
+              <p className="mx-auto mt-4 min-h-[60px] max-w-md gloss-sheen animate-box-up rounded-xl border-[3px] border-ink bg-white px-4 py-3 text-sm font-bold leading-snug text-ink shadow-brut-sm" style={{ animationDelay: "220ms" }}>
                 “<TypewriterText text={data.headline || hero.tagline} speed={22} delay={340} />”
               </p>
 
@@ -645,7 +657,7 @@ export function WrappedDeck({
                 {reasons.map((r, i) => (
                   <div
                     key={r}
-                    className={`flex items-center gap-2 rounded-lg border-2 border-ink bg-black/20 px-3 py-2 font-mono text-[11px] font-bold ${
+                    className={`gloss-sheen flex items-center gap-2 rounded-lg border-2 border-ink bg-black/20 px-3 py-2 font-mono text-[11px] font-bold ${
                       i % 2 === 0 ? "animate-box-left" : "animate-box-right"
                     }`}
                     style={{ animationDelay: `${280 + i * 110}ms` }}
@@ -655,7 +667,7 @@ export function WrappedDeck({
                   </div>
                 ))}
               </div>
-              <p className="mt-2.5 font-mono text-[10px] font-bold uppercase opacity-80">
+              <p className="mt-2.5 animate-box-up font-mono text-[10px] font-bold uppercase opacity-80" style={{ animationDelay: "620ms" }}>
                 <ScrambleText text={`RUNNER-UP: ${runnerUpName}`} duration={600} />
               </p>
             </div>
@@ -664,14 +676,14 @@ export function WrappedDeck({
           {/* CARD 3: POWER TIER LADDER */}
           {activeIndex === 2 && (
             <div>
-              <span className="inline-flex items-center gap-1 rounded-md border-2 border-ink bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-limePop">
+              <span className="gloss-sheen inline-flex animate-box-left items-center gap-1 rounded-md border-2 border-ink bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-limePop">
                 <Zap size={12} /> <ScrambleText text={hero.superpower} duration={460} />
               </span>
               <h3 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.95] sm:text-5xl">
                 <FallingText text={data.power.label} delay={70} step={75} />
               </h3>
 
-              <div className="mt-5 animate-box-up rounded-2xl border-[3px] border-ink bg-white p-5 shadow-brut" style={{ animationDelay: "140ms" }}>
+              <div className="gloss-sheen mt-5 animate-box-up rounded-2xl border-[3px] border-ink bg-white p-5 shadow-brut" style={{ animationDelay: "140ms" }}>
                 <div className="flex items-end justify-between">
                   <div>
                     <p className="font-mono text-[10px] font-bold uppercase text-neutral-600">
@@ -687,8 +699,8 @@ export function WrappedDeck({
                 </div>
                 <div className="mt-3 h-5 overflow-hidden rounded-md border-[3px] border-ink bg-neutral-100">
                   <div
-                    className="h-full bg-pinkPop transition-all duration-700"
-                    style={{ width: `${data.power.progress}%` }}
+                    className="candy-bar h-full origin-left animate-bar-grow-x animate-stripe-move bg-pinkPop"
+                    style={{ width: `${data.power.progress}%`, animationDelay: "260ms" }}
                   />
                 </div>
               </div>
@@ -700,14 +712,14 @@ export function WrappedDeck({
                   return (
                     <div
                       key={tier}
-                      className={`animate-stagger-rise rounded-lg border-2 border-ink px-2.5 py-2 font-mono text-[10px] font-bold uppercase ${
+                      className={`rounded-lg border-2 border-ink px-2.5 py-2 font-mono text-[10px] font-bold uppercase ${
                         active
-                          ? "bg-ink text-limePop shadow-brut-sm"
+                          ? "gloss-sheen animate-eye-catch bg-ink text-limePop shadow-brut-sm"
                           : unlocked
-                            ? "bg-yellowPop text-ink"
-                            : "bg-white/60 text-neutral-500"
+                            ? "animate-box-up bg-yellowPop text-ink"
+                            : "animate-box-left bg-white/60 text-neutral-500"
                       }`}
-                      style={{ animationDelay: `${180 + idx * 55}ms` }}
+                      style={{ animationDelay: `${220 + idx * 80}ms` }}
                     >
                       #{idx + 1} {tier}
                     </div>
@@ -737,10 +749,13 @@ export function WrappedDeck({
                 {data.highlights.map((h, i) => (
                   <div
                     key={h.label}
-                    className={`flex animate-stagger-rise stagger-${Math.min(i + 2, 5)} items-center justify-between rounded-xl border-[3px] border-ink bg-cream px-4 py-3 font-mono text-xs font-bold text-ink`}
+                    className={`gloss-sheen flex items-center justify-between rounded-xl border-[3px] border-ink bg-cream px-4 py-3 font-mono text-xs font-bold text-ink ${
+                      i % 2 === 0 ? "animate-box-left" : "animate-box-right"
+                    }`}
+                    style={{ animationDelay: `${360 + i * 95}ms` }}
                   >
                     <span className="uppercase text-neutral-600">{h.label}</span>
-                    <span className="text-base">{h.value}</span>
+                    <span className="text-base"><ScrambleText text={h.value} duration={540} /></span>
                   </div>
                 ))}
               </div>
@@ -770,7 +785,7 @@ export function WrappedDeck({
                         playStamp();
                         launchBrutalConfetti(e.currentTarget);
                       }}
-                      className={`animate-box-spin rounded-2xl border-[3px] border-ink p-4 text-left transition sm:p-5 ${
+                      className={`gloss-sheen animate-box-spin rounded-2xl border-[3px] border-ink p-4 text-left transition sm:p-5 ${
                         idx % 2 === 0 ? "-rotate-2 hover:rotate-0" : "rotate-2 hover:rotate-0"
                       } ${isStamped ? "translate-x-1 translate-y-1 shadow-none" : "shadow-brut"}`}
                       style={{ backgroundColor: st.color, animationDelay: `${100 + idx * 95}ms` }}
@@ -892,15 +907,23 @@ export function WrappedDeck({
                   </div>
                   <div className="mt-3 space-y-2.5">
                     {data.languages.slice(0, 5).map((l, idx) => (
-                      <div key={l.name} className={`animate-stagger-rise text-xs`} style={{ animationDelay: `${160 + idx * 60}ms` }}>
+                      <div
+                        key={l.name}
+                        className={`text-xs ${idx % 2 === 0 ? "animate-box-left" : "animate-box-right"}`}
+                        style={{ animationDelay: `${180 + idx * 95}ms` }}
+                      >
                         <div className="mb-0.5 flex justify-between font-mono font-bold">
-                          <span>{l.name}</span>
-                          <span><CountUpNumber value={l.percentage} suffix="%" duration={600} /></span>
+                          <span><ScrambleText text={l.name} duration={460} /></span>
+                          <span><CountUpNumber value={l.percentage} suffix="%" duration={700} /></span>
                         </div>
-                        <div className="h-3 overflow-hidden rounded-[4px] border-2 border-ink bg-white">
+                        <div className="h-3.5 overflow-hidden rounded-[4px] border-2 border-ink bg-white">
                           <div
-                            className="h-full transition-all duration-700"
-                            style={{ width: `${Math.max(l.percentage, 5)}%`, backgroundColor: l.color }}
+                            className="candy-bar h-full origin-left animate-bar-grow-x animate-stripe-move"
+                            style={{
+                              width: `${Math.max(l.percentage, 5)}%`,
+                              backgroundColor: l.color,
+                              animationDelay: `${260 + idx * 95}ms`,
+                            }}
                           />
                         </div>
                       </div>
@@ -934,7 +957,7 @@ export function WrappedDeck({
                       target="_blank"
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className={`brut-btn block rounded-xl bg-cream p-4 text-ink ${
+                      className={`brut-btn gloss-sheen block rounded-xl bg-cream p-4 text-ink ${
                         idx % 2 === 0 ? "animate-box-left" : "animate-box-right"
                       }`}
                       style={{ animationDelay: `${120 + idx * 120}ms` }}
@@ -1027,7 +1050,7 @@ export function WrappedDeck({
 
               <div
                 key={`${verdictMode}-${lineIndex}`}
-                className={`mt-3.5 min-h-[126px] animate-box-up rounded-2xl border-[3px] border-cream p-4 text-left ${
+                className={`gloss-sheen mt-3.5 min-h-[126px] animate-box-up rounded-2xl border-[3px] border-cream p-4 text-left ${
                   verdictMode === "roast" ? "bg-pinkPop text-white" : "bg-limePop text-ink"
                 }`}
               >
@@ -1052,7 +1075,7 @@ export function WrappedDeck({
                     e.stopPropagation();
                     void handleShareInstagram();
                   }}
-                  className="brut-btn animate-box-left inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#FFE500] px-3 py-2.5 font-display text-xs font-extrabold uppercase text-ink disabled:opacity-60"
+                  className="brut-btn gloss-sheen animate-box-left inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF4D8D] to-[#FFE500] px-3 py-2.5 font-display text-xs font-extrabold uppercase text-ink disabled:opacity-60"
                   style={{ animationDelay: "180ms" }}
                 >
                   <Instagram size={15} /> Instagram Story
@@ -1064,7 +1087,7 @@ export function WrappedDeck({
                     e.stopPropagation();
                     void handleShareLinkedIn();
                   }}
-                  className="brut-btn animate-box-right inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0A66C2] px-3 py-2.5 font-display text-xs font-extrabold uppercase text-white disabled:opacity-60"
+                  className="brut-btn gloss-sheen animate-box-right inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0A66C2] px-3 py-2.5 font-display text-xs font-extrabold uppercase text-white disabled:opacity-60"
                   style={{ animationDelay: "180ms" }}
                 >
                   <Linkedin size={15} /> LinkedIn Card
@@ -1079,7 +1102,8 @@ export function WrappedDeck({
                     setLineIndex((i) => i + 1);
                     playClick();
                   }}
-                  className="brut-btn flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-yellowPop px-3 py-2 font-display text-xs font-bold uppercase text-ink"
+                  className="brut-btn animate-box-up flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-yellowPop px-3 py-2 font-display text-xs font-bold uppercase text-ink"
+                  style={{ animationDelay: "280ms" }}
                 >
                   <Dices size={14} /> Reroll
                 </button>
@@ -1089,7 +1113,8 @@ export function WrappedDeck({
                     e.stopPropagation();
                     void handleCopy();
                   }}
-                  className="brut-btn flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 font-display text-xs font-bold uppercase text-ink"
+                  className="brut-btn animate-box-up flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 font-display text-xs font-bold uppercase text-ink"
+                  style={{ animationDelay: "350ms" }}
                 >
                   {copied ? <Check size={14} /> : <Copy size={14} />}
                   {copied ? "Copied!" : "Copy Text"}
@@ -1100,7 +1125,8 @@ export function WrappedDeck({
                     e.stopPropagation();
                     replayStory();
                   }}
-                  className="brut-btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-limePop px-3 py-2 font-display text-xs font-bold uppercase text-ink"
+                  className="brut-btn animate-box-up inline-flex items-center justify-center gap-1.5 rounded-xl bg-limePop px-3 py-2 font-display text-xs font-bold uppercase text-ink"
+                  style={{ animationDelay: "420ms" }}
                 >
                   <RotateCcw size={14} />
                 </button>
@@ -1126,7 +1152,7 @@ export function WrappedDeck({
         <div className="relative z-20 mx-auto w-full max-w-4xl pt-2">
           {fullScreen ? (
             <div className="mb-3 flex items-center justify-center gap-2">
-              {REACTION_EMOJIS.map((emoji) => (
+              {REACTION_EMOJIS.map((emoji, rIdx) => (
                 <button
                   key={emoji}
                   type="button"
@@ -1135,7 +1161,8 @@ export function WrappedDeck({
                     fireReaction(emoji);
                   }}
                   aria-label={`React ${emoji}`}
-                  className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-white/95 text-lg shadow-brut-sm transition hover:-translate-y-1 active:scale-90"
+                  className="animate-float-chip grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-white/95 text-lg shadow-brut-sm transition hover:-translate-y-1 active:scale-90"
+                  style={{ animationDelay: `${rIdx * 180}ms` }}
                 >
                   {emoji}
                 </button>
@@ -1200,7 +1227,7 @@ function BigStat({
 }) {
   return (
     <div
-      className={`${cls} rounded-2xl border-[3px] border-ink p-4 shadow-brut-sm ${
+      className={`${cls} gloss-sheen rounded-2xl border-[3px] border-ink p-4 shadow-brut-sm ${
         light ? "text-white" : "text-ink"
       }`}
       style={{ backgroundColor: bg, animationDelay: delay }}
