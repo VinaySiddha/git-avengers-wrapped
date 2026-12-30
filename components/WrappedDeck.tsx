@@ -89,14 +89,14 @@ export function WrappedDeck({
   const slideMeta = [
     { label: "INTRO", bg: "#0D0D0D", text: "#FFFDF5", isDark: true },
     { label: "HERO", bg: hero.bg, text: hero.text, isDark: hero.text === "#FFFFFF" || hero.text === "#FFFDF5" },
-    { label: "POWER", bg: "#C6FF00", text: "#0D0D0D", isDark: false },
-    { label: "STATS", bg: "#FFFFFF", text: "#0D0D0D", isDark: false },
-    { label: "BADGES", bg: "#FFE500", text: "#0D0D0D", isDark: false },
-    { label: "PULSE", bg: "#00E5C3", text: "#0D0D0D", isDark: false },
+    { label: "STREAK", bg: "#C6FF00", text: "#0D0D0D", isDark: false },
+    { label: "MONTH", bg: "#00E5C3", text: "#0D0D0D", isDark: false },
+    { label: "LANGUAGE", bg: "#FF4D8D", text: "#0D0D0D", isDark: false },
+    { label: "EVOLUTION", bg: "#FFFFFF", text: "#0D0D0D", isDark: false },
     { label: "DAILY", bg: "#0B0E18", text: "#FFFDF5", isDark: true },
-    { label: "STACK", bg: "#FF4D8D", text: "#0D0D0D", isDark: false },
-    { label: "REPOS", bg: "#3B5BFF", text: "#FFFFFF", isDark: true },
-    { label: "SHARE", bg: "#0D0D0D", text: "#FFFDF5", isDark: true },
+    { label: "PERSONA", bg: "#FFE500", text: "#0D0D0D", isDark: false },
+    { label: "MAIN REPO", bg: "#3B5BFF", text: "#FFFFFF", isDark: true },
+    { label: "FINALE", bg: "#0D0D0D", text: "#FFFDF5", isDark: true },
   ];
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -358,23 +358,23 @@ export function WrappedDeck({
         <StoryMotionStage
           ribbonText={
             activeIndex === 0
-              ? `${data.year} WRAPPED`
+              ? `${data.year} STORY`
               : activeIndex === 1
                 ? hero.name
                 : activeIndex === 2
-                  ? data.power.label
+                  ? `${data.story.longestStreak.days} DAY STREAK`
                   : activeIndex === 3
-                    ? `@${data.username}`
+                    ? data.story.mostProductiveMonth.month
                     : activeIndex === 4
-                      ? "MISSION BADGES"
+                      ? data.story.favoriteLanguage.name
                       : activeIndex === 5
-                        ? data.rhythm.peakLabel
+                        ? data.story.evolution.arcLabel
                         : activeIndex === 6
                           ? "365 DAYS"
                           : activeIndex === 7
-                            ? data.stats.quaternaryValue
+                            ? data.story.developerPersonality.title
                             : activeIndex === 8
-                              ? "TOP REPOS"
+                              ? data.story.mostActiveRepo.name
                               : hero.name
           }
           accent={hero.accent}
@@ -589,8 +589,8 @@ export function WrappedDeck({
               <h2 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[0.95] text-cream sm:text-6xl">
                 <FallingText text={data.displayName} delay={80} step={80} />
               </h2>
-              <p className="mt-3 font-mono text-sm font-bold tracking-wider text-yellowPop sm:text-base">
-                <TypewriterText text={`@${data.username} · ${data.year}`} speed={35} delay={220} />
+              <p className="mx-auto mt-3 min-h-[42px] max-w-md font-mono text-xs font-bold leading-5 text-yellowPop sm:text-sm">
+                <TypewriterText text={data.story.introLine} speed={22} delay={240} />
               </p>
               <div className="mx-auto mt-5 flex w-fit animate-box-up items-center gap-1 rounded-xl border-2 border-limePop bg-black/50 p-2" style={{ animationDelay: "360ms" }}>
                 {Array.from({ length: 12 }, (_, i) => (
@@ -673,151 +673,75 @@ export function WrappedDeck({
             </div>
           )}
 
-          {/* CARD 3: POWER TIER LADDER */}
+          {/* CARD 3: LONGEST CODING STREAK CHAPTER */}
           {activeIndex === 2 && (
             <div>
               <span className="gloss-sheen inline-flex animate-box-left items-center gap-1 rounded-md border-2 border-ink bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-limePop">
-                <Zap size={12} /> <ScrambleText text={hero.superpower} duration={460} />
+                <Flame size={12} /> <ScrambleText text="CHAPTER 01 · LONGEST STREAK" duration={460} />
               </span>
-              <h3 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.95] sm:text-5xl">
-                <FallingText text={data.power.label} delay={70} step={75} />
-              </h3>
+              <div className="mt-4 flex items-baseline gap-3">
+                <span className="font-display text-7xl font-extrabold leading-none text-ink sm:text-8xl">
+                  <CountUpNumber value={data.story.longestStreak.days} duration={850} />
+                </span>
+                <span className="font-display text-3xl font-extrabold uppercase text-ink sm:text-4xl">
+                  <FallingText text="DAYS" delay={140} step={65} />
+                </span>
+              </div>
 
-              <div className="gloss-sheen mt-5 animate-box-up rounded-2xl border-[3px] border-ink bg-white p-5 shadow-brut" style={{ animationDelay: "140ms" }}>
-                <div className="flex items-end justify-between">
-                  <div>
-                    <p className="font-mono text-[10px] font-bold uppercase text-neutral-600">
-                      Power Score
-                    </p>
-                    <p className="font-display text-4xl font-extrabold text-ink sm:text-5xl">
-                      <CountUpNumber value={data.power.score} suffix=" XP" />
-                    </p>
-                  </div>
-                  <span className="rounded-md border-2 border-ink bg-yellowPop px-2.5 py-1 font-mono text-sm font-bold">
-                    <CountUpNumber value={data.power.progress} suffix="%" duration={600} />
-                  </span>
-                </div>
-                <div className="mt-3 h-5 overflow-hidden rounded-md border-[3px] border-ink bg-neutral-100">
+              {data.story.longestStreak.startDate && data.story.longestStreak.endDate ? (
+                <span className="gloss-sheen mt-2 inline-block animate-box-right rounded-md border-2 border-ink bg-yellowPop px-3 py-1 font-mono text-xs font-bold text-ink shadow-brut-sm" style={{ animationDelay: "160ms" }}>
+                  {data.story.longestStreak.startDate} → {data.story.longestStreak.endDate}
+                </span>
+              ) : null}
+
+              <div className="gloss-sheen mt-5 animate-box-up rounded-2xl border-[3px] border-ink bg-white p-5 shadow-brut" style={{ animationDelay: "200ms" }}>
+                <p className="min-h-[54px] font-display text-lg font-extrabold leading-snug text-ink sm:text-xl">
+                  “<TypewriterText text={data.story.longestStreak.narrative} speed={20} delay={280} />”
+                </p>
+                <div className="mt-4 h-5 overflow-hidden rounded-md border-[3px] border-ink bg-neutral-100">
                   <div
                     className="candy-bar h-full origin-left animate-bar-grow-x animate-stripe-move bg-pinkPop"
-                    style={{ width: `${data.power.progress}%`, animationDelay: "260ms" }}
+                    style={{ width: `${Math.min(100, Math.max(18, data.story.longestStreak.days * 2.4))}%`, animationDelay: "340ms" }}
                   />
                 </div>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {TIER_LADDER.map((tier, idx) => {
-                  const active = idx + 1 === data.power.rank;
-                  const unlocked = idx + 1 <= data.power.rank;
-                  return (
-                    <div
-                      key={tier}
-                      className={`rounded-lg border-2 border-ink px-2.5 py-2 font-mono text-[10px] font-bold uppercase ${
-                        active
-                          ? "gloss-sheen animate-eye-catch bg-ink text-limePop shadow-brut-sm"
-                          : unlocked
-                            ? "animate-box-up bg-yellowPop text-ink"
-                            : "animate-box-left bg-white/60 text-neutral-500"
-                      }`}
-                      style={{ animationDelay: `${220 + idx * 80}ms` }}
-                    >
-                      #{idx + 1} {tier}
-                    </div>
-                  );
-                })}
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                <div className="gloss-sheen animate-box-left rounded-xl border-[3px] border-ink bg-cream p-3.5 shadow-brut-sm" style={{ animationDelay: "320ms" }}>
+                  <p className="font-mono text-[10px] font-bold uppercase text-neutral-600">Current Streak</p>
+                  <p className="font-display text-3xl font-extrabold text-ink">
+                    <CountUpNumber value={data.contributions.currentStreak} suffix="d" />
+                  </p>
+                </div>
+                <div className="gloss-sheen animate-box-right rounded-xl border-[3px] border-ink bg-ink p-3.5 text-limePop shadow-brut-sm" style={{ animationDelay: "390ms" }}>
+                  <p className="font-mono text-[10px] font-bold uppercase opacity-80">Power Score</p>
+                  <p className="font-display text-3xl font-extrabold">
+                    <CountUpNumber value={data.power.score} suffix=" XP" />
+                  </p>
+                </div>
               </div>
             </div>
           )}
 
-          {/* CARD 4: STARK STATS */}
+          {/* CARD 4: MOST PRODUCTIVE MONTH CHAPTER */}
           {activeIndex === 3 && (
             <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-wider text-neutral-600">
-                <ScrambleText text={`@${data.username}`} duration={380} />
-              </p>
-              <h3 className="mt-1 font-display text-3xl font-extrabold uppercase sm:text-4xl">
-                <FallingText text="BY THE NUMBERS" delay={50} step={75} />
-              </h3>
-              <div className="mt-4 grid grid-cols-2 gap-3.5">
-                <BigStat cls="animate-box-left" delay="80ms" label={data.stats.primaryLabel} numericValue={data.stats.primaryValue} bg="#FFE500" />
-                <BigStat cls="animate-box-right" delay="150ms" label={data.stats.secondaryLabel} numericValue={data.stats.secondaryValue} bg="#C6FF00" />
-                <BigStat cls="animate-box-up" delay="220ms" label={data.stats.tertiaryLabel} numericValue={data.stats.tertiaryValue} bg="#00E5C3" />
-                <BigStat cls="animate-box-spin" delay="290ms" label={data.stats.quaternaryLabel} value={data.stats.quaternaryValue} scramble bg="#FF4D8D" light />
-              </div>
-
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
-                {data.highlights.map((h, i) => (
-                  <div
-                    key={h.label}
-                    className={`gloss-sheen flex items-center justify-between rounded-xl border-[3px] border-ink bg-cream px-4 py-3 font-mono text-xs font-bold text-ink ${
-                      i % 2 === 0 ? "animate-box-left" : "animate-box-right"
-                    }`}
-                    style={{ animationDelay: `${360 + i * 95}ms` }}
-                  >
-                    <span className="uppercase text-neutral-600">{h.label}</span>
-                    <span className="text-base"><ScrambleText text={h.value} duration={540} /></span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* CARD 5: SLAPPABLE MISSION BADGES */}
-          {activeIndex === 4 && (
-            <div className="text-center">
-              <span className="rounded border-2 border-ink bg-ink px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-yellowPop">
-                <ScrambleText text="MISSION BADGES" duration={450} />
+              <span className="gloss-sheen inline-flex animate-box-left items-center gap-1 rounded-md border-2 border-ink bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-yellowPop">
+                <ScrambleText text="CHAPTER 02 · MOST PRODUCTIVE MONTH" duration={450} />
               </span>
-              <h3 className="mt-3 font-display text-4xl font-extrabold uppercase sm:text-5xl">
-                <FallingText text="STAMPED" by="char" delay={80} step={48} className="justify-center" />
-              </h3>
-
-              <div className="mt-6 grid grid-cols-2 gap-3.5">
-                {data.stickers.map((st, idx) => {
-                  const isStamped = stamped[st.title];
-                  return (
-                    <button
-                      key={st.title}
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setStamped((prev) => ({ ...prev, [st.title]: !prev[st.title] }));
-                        playStamp();
-                        launchBrutalConfetti(e.currentTarget);
-                      }}
-                      className={`gloss-sheen animate-box-spin rounded-2xl border-[3px] border-ink p-4 text-left transition sm:p-5 ${
-                        idx % 2 === 0 ? "-rotate-2 hover:rotate-0" : "rotate-2 hover:rotate-0"
-                      } ${isStamped ? "translate-x-1 translate-y-1 shadow-none" : "shadow-brut"}`}
-                      style={{ backgroundColor: st.color, animationDelay: `${100 + idx * 95}ms` }}
-                    >
-                      <span className="text-2xl">{st.emoji}</span>
-                      <p className="mt-2 font-display text-base font-extrabold uppercase text-ink">
-                        {st.title}
-                      </p>
-                      <p className="mt-1 font-mono text-[10px] font-bold text-ink/85">
-                        {isStamped ? "STAMPED ✓" : st.detail}
-                      </p>
-                    </button>
-                  );
-                })}
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <h3 className="font-display text-5xl font-extrabold uppercase leading-none text-ink sm:text-6xl">
+                  <FallingText text={data.story.mostProductiveMonth.month} by="char" delay={70} step={40} />
+                </h3>
+                <span className="gloss-sheen animate-box-spin rounded-lg border-2 border-ink bg-pinkPop px-3 py-1 font-mono text-xs font-extrabold uppercase text-white shadow-brut-sm" style={{ animationDelay: "220ms" }}>
+                  {data.story.mostProductiveMonth.sharePct}% OF YEAR
+                </span>
               </div>
-            </div>
-          )}
-
-          {/* CARD 6: MONTHLY PULSE BARCHART */}
-          {activeIndex === 5 && (
-            <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-wider">
-                <ScrambleText text={data.rhythm.peakSubtitle} duration={420} />
-              </p>
-              <h3 className="mt-1.5 font-display text-3xl font-extrabold uppercase leading-tight sm:text-4xl">
-                <FallingText text={data.rhythm.peakLabel} delay={70} step={75} />
-              </h3>
-              <p className="mt-2 min-h-[38px] text-xs font-medium leading-5 sm:text-sm">
-                <TypewriterText text={data.rhythm.note} speed={20} delay={240} />
+              <p className="mt-3 min-h-[46px] animate-box-up rounded-xl border-[3px] border-ink bg-cream px-4 py-2.5 text-sm font-bold leading-snug text-ink shadow-brut-sm" style={{ animationDelay: "180ms" }}>
+                “<TypewriterText text={data.story.mostProductiveMonth.narrative} speed={18} delay={260} />”
               </p>
 
-              <div className="mt-5 h-60 w-full animate-box-up rounded-2xl border-[3px] border-ink bg-cream p-3 shadow-brut" style={{ animationDelay: "180ms" }}>
+              <div className="mt-4 h-52 w-full animate-box-up rounded-2xl border-[3px] border-ink bg-cream p-3 shadow-brut" style={{ animationDelay: "260ms" }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.rhythm.monthly}>
                     <XAxis
@@ -852,6 +776,139 @@ export function WrappedDeck({
             </div>
           )}
 
+          {/* CARD 5: FAVOURITE PROGRAMMING LANGUAGE CHAPTER */}
+          {activeIndex === 4 && (
+            <div>
+              <span className="gloss-sheen inline-block animate-box-left rounded-md border-2 border-ink bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-limePop">
+                <ScrambleText text="CHAPTER 03 · FAVOURITE LANGUAGE" duration={450} />
+              </span>
+              <h3 className="mt-2 font-display text-4xl font-extrabold uppercase leading-none text-ink sm:text-5xl">
+                <FallingText text={data.story.favoriteLanguage.name} by="char" delay={70} step={42} />
+              </h3>
+              <p className="mt-2.5 min-h-[42px] animate-box-up rounded-xl border-[3px] border-ink bg-white px-4 py-2 text-xs font-bold leading-5 text-ink shadow-brut-sm sm:text-sm" style={{ animationDelay: "180ms" }}>
+                “<TypewriterText text={data.story.favoriteLanguage.narrative} speed={18} delay={260} />”
+              </p>
+
+              {data.languages.length > 0 ? (
+                <div className="mt-4 animate-box-up rounded-2xl border-[3px] border-ink bg-cream p-4 shadow-brut" style={{ animationDelay: "220ms" }}>
+                  <div className="grid items-center gap-3 sm:grid-cols-[140px_1fr]">
+                    <div className="mx-auto h-32 w-32">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={data.languages}
+                            dataKey="percentage"
+                            nameKey="name"
+                            innerRadius={32}
+                            outerRadius={54}
+                            paddingAngle={2}
+                            stroke="#0D0D0D"
+                            strokeWidth={2.5}
+                          >
+                            {data.languages.map((l) => (
+                              <Cell key={l.name} fill={l.color} />
+                            ))}
+                          </Pie>
+                          <Tooltip
+                            contentStyle={{
+                              background: "#0D0D0D",
+                              border: "2px solid #0D0D0D",
+                              color: "#FFE500",
+                              fontSize: "11px",
+                              fontFamily: "var(--font-jetbrains-mono)",
+                            }}
+                          />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="space-y-2">
+                      {data.languages.slice(0, 4).map((l, idx) => (
+                        <div
+                          key={l.name}
+                          className={`text-xs ${idx % 2 === 0 ? "animate-box-left" : "animate-box-right"}`}
+                          style={{ animationDelay: `${220 + idx * 90}ms` }}
+                        >
+                          <div className="mb-0.5 flex justify-between font-mono font-bold">
+                            <span>{l.name}</span>
+                            <span><CountUpNumber value={l.percentage} suffix="%" duration={700} /></span>
+                          </div>
+                          <div className="h-3 overflow-hidden rounded-[4px] border-2 border-ink bg-white">
+                            <div
+                              className="candy-bar h-full origin-left animate-bar-grow-x animate-stripe-move"
+                              style={{
+                                width: `${Math.max(l.percentage, 6)}%`,
+                                backgroundColor: l.color,
+                                animationDelay: `${280 + idx * 90}ms`,
+                              }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          )}
+
+          {/* CARD 6: CODING EVOLUTION THROUGHOUT THE YEAR */}
+          {activeIndex === 5 && (
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="gloss-sheen inline-block animate-box-left rounded-md border-2 border-ink bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-yellowPop">
+                  <ScrambleText text="CHAPTER 04 · YOUR EVOLUTION" duration={450} />
+                </span>
+                <span className="gloss-sheen animate-box-right rounded-md border-2 border-ink bg-limePop px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase text-ink">
+                  {data.story.evolution.arcLabel}
+                </span>
+              </div>
+
+              <h3 className="mt-2 font-display text-3xl font-extrabold uppercase leading-none text-ink sm:text-4xl">
+                <FallingText text={`HOW ${data.year} UNFOLDED`} delay={60} step={70} />
+              </h3>
+
+              <div className="mt-4 space-y-2.5">
+                {data.story.evolution.quarters.map((q, idx) => (
+                  <div
+                    key={q.quarter}
+                    className={`gloss-sheen rounded-xl border-[3px] border-ink bg-cream p-3 shadow-brut-sm ${
+                      idx % 2 === 0 ? "animate-box-left" : "animate-box-right"
+                    }`}
+                    style={{ animationDelay: `${140 + idx * 110}ms` }}
+                  >
+                    <div className="flex items-center justify-between font-mono text-xs font-bold text-ink">
+                      <span className="flex items-center gap-2">
+                        <span
+                          className="rounded border-2 border-ink px-1.5 py-0.5 text-[10px]"
+                          style={{ backgroundColor: q.color }}
+                        >
+                          {q.quarter}
+                        </span>
+                        <span>{q.chapterTitle}</span>
+                      </span>
+                      <span className="tabular-nums text-[11px]">{q.months}</span>
+                    </div>
+                    <div className="mt-2 h-3.5 overflow-hidden rounded-[4px] border-2 border-ink bg-white">
+                      <div
+                        className="candy-bar h-full origin-left animate-bar-grow-x animate-stripe-move"
+                        style={{
+                          width: `${q.pct}%`,
+                          backgroundColor: q.color,
+                          animationDelay: `${260 + idx * 110}ms`,
+                        }}
+                      />
+                    </div>
+                    <p className="mt-1.5 font-mono text-[10px] font-bold text-neutral-700">{q.line}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-3 min-h-[40px] animate-box-up rounded-xl border-[3px] border-ink bg-ink px-4 py-2.5 font-mono text-[11px] font-bold leading-5 text-limePop" style={{ animationDelay: "560ms" }}>
+                <TypewriterText text={data.story.evolution.summary} speed={16} delay={420} />
+              </p>
+            </div>
+          )}
+
           {/* CARD 7: REAL DAY-TO-DAY CONTRIBUTIONS CALENDAR */}
           {activeIndex === 6 && (
             <div>
@@ -864,91 +921,79 @@ export function WrappedDeck({
             </div>
           )}
 
-          {/* CARD 8: INFINITY STACK DNA */}
+          {/* CARD 8: DEVELOPER PERSONALITY + MISSION STICKERS */}
           {activeIndex === 7 && (
-            <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-wider text-ink">
-                <ScrambleText text="INFINITY STACK DNA" duration={450} />
-              </p>
-              <h3 className="mt-1 font-display text-4xl font-extrabold uppercase text-ink">
-                <FallingText text={data.stats.quaternaryValue} by="char" delay={70} step={42} />
+            <div className="text-center">
+              <span className="gloss-sheen inline-block animate-box-left rounded-md border-2 border-ink bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-yellowPop">
+                <ScrambleText text="CHAPTER 05 · DEVELOPER PERSONALITY" duration={450} />
+              </span>
+              <h3 className="mt-3 font-display text-4xl font-extrabold uppercase leading-none text-ink sm:text-5xl">
+                <FallingText text={data.story.developerPersonality.title} delay={70} step={75} className="justify-center" />
               </h3>
 
-              {data.languages.length > 0 ? (
-                <div className="mt-4 animate-box-up rounded-2xl border-[3px] border-ink bg-cream p-5 shadow-brut" style={{ animationDelay: "160ms" }}>
-                  <div className="mx-auto h-40 w-40">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={data.languages}
-                          dataKey="percentage"
-                          nameKey="name"
-                          innerRadius={40}
-                          outerRadius={66}
-                          paddingAngle={2}
-                          stroke="#0D0D0D"
-                          strokeWidth={2.5}
-                        >
-                          {data.languages.map((l) => (
-                            <Cell key={l.name} fill={l.color} />
-                          ))}
-                        </Pie>
-                        <Tooltip
-                          contentStyle={{
-                            background: "#0D0D0D",
-                            border: "2px solid #0D0D0D",
-                            color: "#FFE500",
-                            fontSize: "11px",
-                            fontFamily: "var(--font-jetbrains-mono)",
-                          }}
-                        />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  </div>
-                  <div className="mt-3 space-y-2.5">
-                    {data.languages.slice(0, 5).map((l, idx) => (
-                      <div
-                        key={l.name}
-                        className={`text-xs ${idx % 2 === 0 ? "animate-box-left" : "animate-box-right"}`}
-                        style={{ animationDelay: `${180 + idx * 95}ms` }}
-                      >
-                        <div className="mb-0.5 flex justify-between font-mono font-bold">
-                          <span><ScrambleText text={l.name} duration={460} /></span>
-                          <span><CountUpNumber value={l.percentage} suffix="%" duration={700} /></span>
-                        </div>
-                        <div className="h-3.5 overflow-hidden rounded-[4px] border-2 border-ink bg-white">
-                          <div
-                            className="candy-bar h-full origin-left animate-bar-grow-x animate-stripe-move"
-                            style={{
-                              width: `${Math.max(l.percentage, 5)}%`,
-                              backgroundColor: l.color,
-                              animationDelay: `${260 + idx * 95}ms`,
-                            }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div className="mt-6 rounded-xl border-[3px] border-ink bg-cream p-6 text-center font-mono text-xs font-bold">
-                  —
-                </div>
-              )}
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
+                {data.story.developerPersonality.traits.map((trait, i) => (
+                  <span
+                    key={trait}
+                    className={`gloss-sheen rounded-lg border-2 border-ink bg-white px-3 py-1 font-mono text-[11px] font-extrabold uppercase text-ink shadow-brut-sm ${
+                      i % 2 === 0 ? "animate-box-left" : "animate-box-right"
+                    }`}
+                    style={{ animationDelay: `${160 + i * 90}ms` }}
+                  >
+                    ★ {trait}
+                  </span>
+                ))}
+              </div>
+
+              <p className="mx-auto mt-3 min-h-[46px] max-w-md animate-box-up rounded-xl border-[3px] border-ink bg-cream px-4 py-2.5 text-sm font-bold leading-snug text-ink shadow-brut-sm" style={{ animationDelay: "220ms" }}>
+                “<TypewriterText text={data.story.developerPersonality.narrative} speed={18} delay={300} />”
+              </p>
+
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                {data.stickers.map((st, idx) => {
+                  const isStamped = stamped[st.title];
+                  return (
+                    <button
+                      key={st.title}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setStamped((prev) => ({ ...prev, [st.title]: !prev[st.title] }));
+                        playStamp();
+                        launchBrutalConfetti(e.currentTarget);
+                      }}
+                      className={`gloss-sheen animate-box-spin rounded-xl border-[3px] border-ink p-3 text-left transition ${
+                        isStamped ? "translate-x-0.5 translate-y-0.5 shadow-none" : "shadow-brut-sm"
+                      }`}
+                      style={{ backgroundColor: st.color, animationDelay: `${260 + idx * 80}ms` }}
+                    >
+                      <p className="font-display text-xs font-extrabold uppercase text-ink">
+                        {st.emoji} {st.title}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[9px] font-bold text-ink/80">
+                        {isStamped ? "STAMPED ✓" : st.detail}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
 
-          {/* CARD 9: TOP REPOSITORIES */}
+          {/* CARD 9: MOST ACTIVE REPOSITORY CHAPTER */}
           {activeIndex === 8 && (
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-md border-2 border-ink bg-yellowPop px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-ink">
-                <Trophy size={12} /> <ScrambleText text="SIGNATURE MISSIONS" duration={450} />
+              <div className="gloss-sheen inline-flex animate-box-left items-center gap-1.5 rounded-md border-2 border-ink bg-yellowPop px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-ink">
+                <Trophy size={12} /> <ScrambleText text="CHAPTER 06 · MOST ACTIVE REPO" duration={450} />
               </div>
-              <h3 className="mt-3 font-display text-4xl font-extrabold uppercase text-white">
-                <FallingText text="TOP REPOS" delay={60} step={80} />
+              <h3 className="mt-2 font-display text-3xl font-extrabold uppercase text-white sm:text-4xl">
+                <FallingText text={data.story.mostActiveRepo.name} by="char" delay={60} step={36} />
               </h3>
+              <p className="mt-2.5 min-h-[44px] animate-box-up rounded-xl border-[3px] border-ink bg-limePop px-4 py-2.5 text-xs font-bold leading-5 text-ink shadow-brut-sm sm:text-sm" style={{ animationDelay: "160ms" }}>
+                “<TypewriterText text={data.story.mostActiveRepo.narrative} speed={18} delay={240} />”
+              </p>
 
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 space-y-2.5">
                 {data.topRepos.length > 0 ? (
                   data.topRepos.map((repo, idx) => (
                     <a
@@ -957,10 +1002,10 @@ export function WrappedDeck({
                       target="_blank"
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className={`brut-btn gloss-sheen block rounded-xl bg-cream p-4 text-ink ${
+                      className={`brut-btn gloss-sheen block rounded-xl bg-cream p-3.5 text-ink ${
                         idx % 2 === 0 ? "animate-box-left" : "animate-box-right"
                       }`}
-                      style={{ animationDelay: `${120 + idx * 120}ms` }}
+                      style={{ animationDelay: `${220 + idx * 110}ms` }}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">
@@ -970,16 +1015,11 @@ export function WrappedDeck({
                           >
                             {idx + 1}
                           </span>
-                          <span className="font-display text-base font-extrabold sm:text-lg">
-                            {repo.name}
-                          </span>
+                          <span className="font-display text-base font-extrabold">{repo.name}</span>
                         </div>
                         <ExternalLink size={14} strokeWidth={2.5} />
                       </div>
-                      {repo.description ? (
-                        <p className="mt-1.5 line-clamp-2 text-xs text-neutral-700">{repo.description}</p>
-                      ) : null}
-                      <div className="mt-2.5 flex items-center gap-2.5 font-mono text-[11px] font-bold">
+                      <div className="mt-2 flex items-center gap-2.5 font-mono text-[11px] font-bold">
                         {repo.language ? (
                           <span className="rounded border-2 border-ink bg-white px-2 py-0.5">{repo.language}</span>
                         ) : null}
@@ -990,11 +1030,7 @@ export function WrappedDeck({
                       </div>
                     </a>
                   ))
-                ) : (
-                  <div className="rounded-xl border-[3px] border-ink bg-cream p-6 text-center font-mono text-xs font-bold text-ink">
-                    —
-                  </div>
-                )}
+                ) : null}
               </div>
             </div>
           )}

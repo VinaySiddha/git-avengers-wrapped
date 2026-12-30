@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { buildAvengerRoastAndHype, matchAvenger } from "@/lib/wrapped/avengers";
 import { assignAvengerWithGemini } from "@/lib/wrapped/gemini";
+import { buildCodingStory } from "@/lib/wrapped/story";
 import {
   buildMonthlyFromDaily,
   formatShortDate,
@@ -364,10 +365,72 @@ export async function GET(request: Request) {
       })),
     });
 
+    const mostRecentRepoRaw = [...activeRepos].sort(
+      (a, b) =>
+        new Date(b.pushed_at || b.updated_at).getTime() -
+        new Date(a.pushed_at || a.updated_at).getTime()
+    )[0];
+    const mostRecentRepo: TopRepoItem | null = mostRecentRepoRaw
+      ? {
+          name: mostRecentRepoRaw.name,
+          description: mostRecentRepoRaw.description,
+          language: mostRecentRepoRaw.language,
+          stars: mostRecentRepoRaw.stargazers_count,
+          forks: mostRecentRepoRaw.forks_count,
+          url: mostRecentRepoRaw.html_url,
+          updatedAt: mostRecentRepoRaw.pushed_at || mostRecentRepoRaw.updated_at,
+        }
+      : null;
+
     const avenger = geminiResult?.match ?? fallbackAvenger;
     const headline = geminiResult?.headline ?? avenger.hero.tagline;
     const roastLines = geminiResult?.roastLines ?? fallbackCopy.roastLines;
     const hypeLines = geminiResult?.hypeLines ?? fallbackCopy.hypeLines;
+
+    const baseStory = buildCodingStory({
+      username: user.login,
+      hero: avenger.hero,
+      contributions,
+      monthly,
+      chartKey,
+      languages,
+      topRepos,
+      mostRecentRepo,
+      publicRepos: user.public_repos,
+      totalStars,
+      joinedYear,
+    });
+
+    const ov = geminiResult?.storyOverrides;
+    const story = ov
+      ? {
+          introLine: ov.introLine ?? baseStory.introLine,
+          mostProductiveMonth: {
+            ...baseStory.mostProductiveMonth,
+            narrative: ov.monthNarrative ?? baseStory.mostProductiveMonth.narrative,
+          },
+          longestStreak: {
+            ...baseStory.longestStreak,
+            narrative: ov.streakNarrative ?? baseStory.longestStreak.narrative,
+          },
+          favoriteLanguage: {
+            ...baseStory.favoriteLanguage,
+            narrative: ov.languageNarrative ?? baseStory.favoriteLanguage.narrative,
+          },
+          mostActiveRepo: {
+            ...baseStory.mostActiveRepo,
+            narrative: ov.repoNarrative ?? baseStory.mostActiveRepo.narrative,
+          },
+          developerPersonality: {
+            ...baseStory.developerPersonality,
+            narrative: ov.personalityNarrative ?? baseStory.developerPersonality.narrative,
+          },
+          evolution: {
+            ...baseStory.evolution,
+            summary: ov.evolutionSummary ?? baseStory.evolution.summary,
+          },
+        }
+      : baseStory;
 
     const stickers = buildStickers({
       publicRepos: user.public_repos,
@@ -391,6 +454,7 @@ export async function GET(request: Request) {
       avenger,
       power,
       contributions,
+      story,
       stats: hasDaily
         ? {
             primaryValue: contributions.totalContributions,

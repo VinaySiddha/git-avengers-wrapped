@@ -41,6 +41,56 @@ export interface TopRepoItem {
   updatedAt: string;
 }
 
+export interface EvolutionQuarter {
+  quarter: "Q1" | "Q2" | "Q3" | "Q4";
+  months: string;
+  value: number;
+  chapterTitle: string;
+  line: string;
+  color: string;
+  pct: number;
+}
+
+export interface CodingStory {
+  introLine: string;
+  mostProductiveMonth: {
+    month: string;
+    value: number;
+    sharePct: number;
+    unit: string;
+    narrative: string;
+  };
+  longestStreak: {
+    days: number;
+    startDate: string | null;
+    endDate: string | null;
+    narrative: string;
+  };
+  favoriteLanguage: {
+    name: string;
+    repoCount: number;
+    sharePct: number;
+    narrative: string;
+  };
+  mostActiveRepo: {
+    name: string;
+    language: string | null;
+    stars: number;
+    url: string | null;
+    narrative: string;
+  };
+  developerPersonality: {
+    title: string;
+    traits: string[];
+    narrative: string;
+  };
+  evolution: {
+    arcLabel: string;
+    summary: string;
+    quarters: EvolutionQuarter[];
+  };
+}
+
 export interface PowerTier {
   label: string;
   rank: number;
@@ -70,6 +120,7 @@ export interface WrappedData {
   avenger: AvengerMatch;
   power: PowerTier;
   contributions: ContributionSummary;
+  story: CodingStory;
   stats: {
     primaryValue: number;
     primaryLabel: string;

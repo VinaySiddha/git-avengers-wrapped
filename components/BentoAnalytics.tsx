@@ -27,6 +27,43 @@ export function BentoAnalytics({ data }: { data: WrappedData }) {
         <ContributionCalendar contributions={data.contributions} />
       </section>
 
+      {/* Coding Evolution 4-Chapter Timeline */}
+      <section className="brut-card rounded-2xl bg-white p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-2xl font-extrabold uppercase text-ink">
+            {data.year} Evolution
+          </h3>
+          <span className="rounded-md border-2 border-ink bg-limePop px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase text-ink">
+            {data.story.evolution.arcLabel}
+          </span>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {data.story.evolution.quarters.map((q) => (
+            <div key={q.quarter} className="gloss-sheen rounded-xl border-[3px] border-ink bg-cream p-4 shadow-brut-sm">
+              <div className="flex items-center justify-between font-mono text-[10px] font-bold">
+                <span className="rounded border-2 border-ink px-1.5 py-0.5" style={{ backgroundColor: q.color }}>
+                  {q.quarter}
+                </span>
+                <span className="text-neutral-600">{q.months}</span>
+              </div>
+              <p className="mt-2 font-display text-base font-extrabold uppercase text-ink">{q.chapterTitle}</p>
+              <div className="mt-2 h-3 overflow-hidden rounded-[4px] border-2 border-ink bg-white">
+                <div
+                  className="candy-bar h-full origin-left animate-bar-grow-x animate-stripe-move"
+                  style={{ width: `${q.pct}%`, backgroundColor: q.color }}
+                />
+              </div>
+              <p className="mt-2 font-mono text-[10px] font-bold text-neutral-700">{q.line}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-4 rounded-xl border-2 border-ink bg-ink px-4 py-3 font-mono text-xs font-bold text-limePop">
+          {data.story.evolution.summary}
+        </p>
+      </section>
+
       {/* KPI row */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard label={data.stats.primaryLabel} value={data.stats.primaryValue.toLocaleString()} bg="#FFE500" />

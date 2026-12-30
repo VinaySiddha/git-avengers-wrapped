@@ -20,11 +20,22 @@ interface GeminiAssignmentInput {
   topRepos: Array<{ name: string; description: string | null; language: string | null; stars: number }>;
 }
 
+interface GeminiStoryOverrides {
+  introLine?: string;
+  monthNarrative?: string;
+  streakNarrative?: string;
+  languageNarrative?: string;
+  repoNarrative?: string;
+  personalityNarrative?: string;
+  evolutionSummary?: string;
+}
+
 interface GeminiResult {
   match: AvengerMatch;
   headline: string;
   roastLines: string[];
   hypeLines: string[];
+  storyOverrides?: GeminiStoryOverrides;
 }
 
 interface RawGeminiPayload {
@@ -35,6 +46,7 @@ interface RawGeminiPayload {
   reasons?: string[];
   roastLines?: string[];
   hypeLines?: string[];
+  story?: GeminiStoryOverrides;
 }
 
 function cleanStringArray(arr: unknown, min: number, max: number): string[] {
@@ -90,7 +102,16 @@ Return ONLY valid JSON matching this schema:
   "headline": "punchy 1-line max 14 words custom tagline",
   "reasons": ["3 short sharp reasons citing their real stats/repos"],
   "roastLines": ["5 funny savage Marvel-themed developer roasts citing their real stats/repos"],
-  "hypeLines": ["5 hype Marvel-themed compliments citing their real stats/repos"]
+  "hypeLines": ["5 hype Marvel-themed compliments citing their real stats/repos"],
+  "story": {
+    "introLine": "warm cinematic 1-sentence opening line about their coding year",
+    "monthNarrative": "emotional 1-sentence story about their most productive month",
+    "streakNarrative": "emotional 1-sentence story about their longest coding streak",
+    "languageNarrative": "personal 1-sentence reflection on their favourite programming language",
+    "repoNarrative": "personal 1-sentence story about their most active repo by name",
+    "personalityNarrative": "memorable 1-sentence description of their developer personality",
+    "evolutionSummary": "1-sentence reflection on how their coding year evolved"
+  }
 }`;
 
   const controller = new AbortController();
@@ -109,7 +130,7 @@ Return ONLY valid JSON matching this schema:
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: {
             temperature: 0.9,
-            maxOutputTokens: 700,
+            maxOutputTokens: 1000,
             responseMimeType: "application/json",
           },
         }),
@@ -147,6 +168,11 @@ Return ONLY valid JSON matching this schema:
         ? parsed.headline.trim().slice(0, 120)
         : hero.tagline;
 
+    const cleanStoryLine = (v: unknown) =>
+      typeof v === "string" && v.trim().length > 8 && v.trim().length < 240
+        ? v.trim()
+        : undefined;
+
     return {
       match: {
         hero,
@@ -158,6 +184,17 @@ Return ONLY valid JSON matching this schema:
       headline,
       roastLines,
       hypeLines,
+      storyOverrides: parsed.story
+        ? {
+            introLine: cleanStoryLine(parsed.story.introLine),
+            monthNarrative: cleanStoryLine(parsed.story.monthNarrative),
+            streakNarrative: cleanStoryLine(parsed.story.streakNarrative),
+            languageNarrative: cleanStoryLine(parsed.story.languageNarrative),
+            repoNarrative: cleanStoryLine(parsed.story.repoNarrative),
+            personalityNarrative: cleanStoryLine(parsed.story.personalityNarrative),
+            evolutionSummary: cleanStoryLine(parsed.story.evolutionSummary),
+          }
+        : undefined,
     };
   } catch {
     return null;
