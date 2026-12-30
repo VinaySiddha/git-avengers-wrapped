@@ -5,7 +5,7 @@ export default function HeroesPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6">
       <h1 className="mb-8 font-display text-5xl font-extrabold uppercase tracking-tight text-ink">
-        HEROES
+        20 HEROES
       </h1>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

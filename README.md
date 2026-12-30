@@ -8,10 +8,18 @@ A clean, zero-login Neo-Brutalist GitHub Wrapped studio. Enter any GitHub userna
 - **Cinematic Reveal & Whoosh Audio** — Warp-speed 3-phase intro leading directly into the Story soundtrack (`HERO THEME`, `HYPERDRIVE`, `NIGHT CODER`).
 - **10-Card Full-Screen Instagram Story** — Progress bars, tap left/right, hold-to-pause, emoji reactions, kinetic falling/typewriter/scramble text, and live motion canvas backgrounds.
 - **Real 365-Day Contribution Calendar** — Week-by-week animated `REPLAY YEAR` timelapse, weekday consistency bars, streaks, and hover/click day inspector.
-- **8 Avengers Developer Matches (`/heroes`)** — Iron Man, Thor, Doctor Strange, Black Panther, Captain America, Hulk, Black Widow & Spider-Man.
+- **20 Avengers + Gemini AI Casting (`/heroes`)** — Dynamically assigns any of 20 Avengers (**Iron Man, Captain America, Thor, Hulk, Black Widow, Hawkeye, Spider-Man, Doctor Strange, Black Panther, Scarlet Witch, Vision, Ant-Man, Wasp, Captain Marvel, Falcon, Winter Soldier, War Machine, Star-Lord, Rocket, Groot**) using **Gemini 2.5 Flash** (`GEMINI_API_KEY`) with custom AI reasons, headline, roasts & hype quotes. Automatically falls back to deterministic matching if `GEMINI_API_KEY` is unset.
 - **1v1 Civil War Battle (`/battle`)** — Head-to-head live stat showdown.
 - **Share Studio** — Exports real-avatar PNG cards for **LinkedIn (`1200×630`)**, **Instagram Story (`1080×1920`)**, and **Feed (`1080×1080`)**.
 - **Local Hero Archive (`/dashboard`)** — Saves unwrapped usernames in `localStorage`.
+
+## Environment
+
+Optional server-side key for dynamic Gemini AI hero casting (set in `.env.local` or Vercel Environment Variables):
+
+```bash
+GEMINI_API_KEY=your_key_here
+```
 
 ## Run locally
 

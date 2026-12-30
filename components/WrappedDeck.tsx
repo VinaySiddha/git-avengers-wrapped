@@ -605,14 +605,19 @@ export function WrappedDeck({
                 className="inline-block -rotate-1 rounded-md border-2 border-ink px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest shadow-brut-sm"
                 style={{ backgroundColor: hero.accent, color: hero.badgeText }}
               >
-                <ScrambleText text={`${matchPercent}% MATCH · ${hero.codename}`} duration={520} />
+                <ScrambleText
+                  text={`${matchPercent}% MATCH · ${hero.codename}${
+                    data.avenger.source === "gemini" ? " · ✦ AI" : ""
+                  }`}
+                  duration={520}
+                />
               </span>
 
               <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.94] sm:text-6xl">
                 <FallingText text={hero.name} by="char" delay={90} step={42} className="justify-center" />
               </h2>
               <p className="mx-auto mt-4 min-h-[60px] max-w-md rounded-xl border-[3px] border-ink bg-white px-4 py-3 text-sm font-bold leading-snug text-ink shadow-brut-sm">
-                “<TypewriterText text={hero.tagline} speed={22} delay={340} />”
+                “<TypewriterText text={data.headline || hero.tagline} speed={22} delay={340} />”
               </p>
 
               <div className="mx-auto mt-4 max-w-md space-y-1.5 text-left">

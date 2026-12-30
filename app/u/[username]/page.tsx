@@ -134,6 +134,7 @@ export default function UserWrappedPage() {
                   }}
                 >
                   {data.avenger.hero.name} · {data.avenger.matchPercent}%
+                  {data.avenger.source === "gemini" ? " · ✦ GEMINI AI" : ""}
                 </span>
                 <h1 className="mt-1 font-display text-3xl font-extrabold leading-none sm:text-4xl">
                   {data.displayName}

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { buildAvengerRoastAndHype, matchAvenger } from "@/lib/wrapped/avengers";
+import { assignAvengerWithGemini } from "@/lib/wrapped/gemini";
 import {
   buildMonthlyFromDaily,
   formatShortDate,
@@ -310,7 +311,7 @@ export async function GET(request: Request) {
       commitsBonus: Math.min(900, Math.round(contributions.totalContributions * 0.45)),
     });
 
-    const avenger = matchAvenger({
+    const fallbackAvenger = matchAvenger({
       username: user.login,
       publicRepos: user.public_repos,
       ownRepos: ownRepos.length,
@@ -321,7 +322,52 @@ export async function GET(request: Request) {
       topLang: topLanguage,
       joinedYear,
       powerScore: power.score,
+      longestStreak: contributions.longestStreak,
+      weekendSharePct: contributions.weekendSharePct,
+      totalContributions: contributions.totalContributions,
     });
+
+    const fallbackCopy = buildAvengerRoastAndHype({
+      username: user.login,
+      hero: fallbackAvenger.hero,
+      publicRepos: user.public_repos,
+      totalStars,
+      followers: user.followers,
+      topLang: topLanguage,
+      topRepoName: topRepos[0]?.name ?? null,
+      languageCount: languageCounts.size,
+    });
+
+    // Dynamically assign from all 20 Avengers via Gemini AI when GEMINI_API_KEY is configured
+    const geminiResult = await assignAvengerWithGemini({
+      username: user.login,
+      displayName: user.name || user.login,
+      bio: user.bio,
+      publicRepos: user.public_repos,
+      ownRepos: ownRepos.length,
+      totalStars,
+      totalForks,
+      followers: user.followers,
+      joinedYear,
+      topLang: topLanguage,
+      languageCount: languageCounts.size,
+      totalContributions: contributions.totalContributions,
+      activeDays: contributions.activeDays,
+      longestStreak: contributions.longestStreak,
+      busiestWeekday: contributions.busiestWeekday,
+      weekendSharePct: contributions.weekendSharePct,
+      topRepos: topRepos.map((r) => ({
+        name: r.name,
+        description: r.description,
+        language: r.language,
+        stars: r.stars,
+      })),
+    });
+
+    const avenger = geminiResult?.match ?? fallbackAvenger;
+    const headline = geminiResult?.headline ?? avenger.hero.tagline;
+    const roastLines = geminiResult?.roastLines ?? fallbackCopy.roastLines;
+    const hypeLines = geminiResult?.hypeLines ?? fallbackCopy.hypeLines;
 
     const stickers = buildStickers({
       publicRepos: user.public_repos,
@@ -332,24 +378,13 @@ export async function GET(request: Request) {
       topLang: topLanguage,
     });
 
-    const { roastLines, hypeLines } = buildAvengerRoastAndHype({
-      username: user.login,
-      hero: avenger.hero,
-      publicRepos: user.public_repos,
-      totalStars,
-      followers: user.followers,
-      topLang: topLanguage,
-      topRepoName: topRepos[0]?.name ?? null,
-      languageCount: languageCounts.size,
-    });
-
     const data: WrappedData = {
       mode: "live-public",
       year: nowYear,
       displayName: user.name || user.login,
       username: user.login,
       avatarUrl: user.avatar_url,
-      headline: avenger.hero.tagline,
+      headline,
       archetype: avenger.hero.name,
       archetypeTagline: avenger.hero.superpower,
       bio: user.bio,
