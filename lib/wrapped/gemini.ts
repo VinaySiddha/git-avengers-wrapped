@@ -58,14 +58,14 @@ export async function assignAvengerWithGemini(
   if (!apiKey || apiKey === "YOUR_GEMINI_API_KEY") return null;
 
   const rosterSummary = AVENGERS_ROSTER.map(
-    (h) => `${h.id} (${h.name}: ${h.title} — ${h.unlockHint})`
+    (h) => `${h.id} [${h.faction.toUpperCase()}] (${h.name}: ${h.title} — ${h.unlockHint})`
   ).join("\n");
 
   const repoSummary = input.topRepos
     .map((r) => `${r.name} [${r.language ?? "mixed"}, ${r.stars}★]${r.description ? `: ${r.description}` : ""}`)
     .join(" | ");
 
-  const prompt = `You are casting a GitHub developer as the PERFECT Avengers character from this exact list of 20 heroes:
+  const prompt = `You are casting a GitHub developer as the PERFECT Marvel character (Avengers, Endgame, Doomsday newcomers, OR Villains like Doctor Doom, Thanos, Ultron, Loki, Kang, Venom, Magneto, Green Goblin, Hela, Killmonger) from this exact list of ${AVENGERS_ROSTER.length} characters:
 ${rosterSummary}
 
 Developer profile:
@@ -80,17 +80,17 @@ Developer profile:
 - Busiest weekday: ${input.busiestWeekday} | Weekend share: ${input.weekendSharePct}%
 - Top repos: ${repoSummary || "none"}
 
-Be genuinely creative and use ALL 20 heroes across different developer archetypes (don't default to Iron Man every time!). Reference the developer's actual repo names, languages, stars, streak, or bio.
+Be bold and creative — use the FULL ${AVENGERS_ROSTER.length}-character roster including Doomsday characters and villains (don't default to Iron Man every time!). Cast villains whenever the dev's chaos, power, midnight coding, or ambition fits. Reference their actual repo names, languages, stars, streak, or bio.
 
 Return ONLY valid JSON matching this schema:
 {
-  "heroId": "one exact id from the 20 heroes list",
-  "runnerUpId": "a different exact id from the 20 heroes list",
+  "heroId": "one exact id from the ${AVENGERS_ROSTER.length} characters list",
+  "runnerUpId": "a different exact id from the ${AVENGERS_ROSTER.length} characters list",
   "matchPercent": 78 to 99 integer,
   "headline": "punchy 1-line max 14 words custom tagline",
   "reasons": ["3 short sharp reasons citing their real stats/repos"],
-  "roastLines": ["5 funny savage Avenger-themed developer roasts citing their real stats/repos"],
-  "hypeLines": ["5 hype Avenger-themed compliments citing their real stats/repos"]
+  "roastLines": ["5 funny savage Marvel-themed developer roasts citing their real stats/repos"],
+  "hypeLines": ["5 hype Marvel-themed compliments citing their real stats/repos"]
 }`;
 
   const controller = new AbortController();

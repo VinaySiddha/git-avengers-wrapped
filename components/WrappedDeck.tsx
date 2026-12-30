@@ -606,7 +606,13 @@ export function WrappedDeck({
                 style={{ backgroundColor: hero.accent, color: hero.badgeText }}
               >
                 <ScrambleText
-                  text={`${matchPercent}% MATCH · ${hero.codename}${
+                  text={`${
+                    hero.faction === "villain"
+                      ? "VILLAIN · "
+                      : hero.faction === "doomsday"
+                        ? "DOOMSDAY · "
+                        : ""
+                  }${matchPercent}% MATCH · ${hero.codename}${
                     data.avenger.source === "gemini" ? " · ✦ AI" : ""
                   }`}
                   duration={520}

@@ -133,6 +133,11 @@ export default function UserWrappedPage() {
                     color: data.avenger.hero.badgeText,
                   }}
                 >
+                  {data.avenger.hero.faction === "villain"
+                    ? "VILLAIN · "
+                    : data.avenger.hero.faction === "doomsday"
+                      ? "DOOMSDAY · "
+                      : ""}
                   {data.avenger.hero.name} · {data.avenger.matchPercent}%
                   {data.avenger.source === "gemini" ? " · ✦ GEMINI AI" : ""}
                 </span>

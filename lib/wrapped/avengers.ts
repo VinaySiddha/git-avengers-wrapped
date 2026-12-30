@@ -1,4 +1,7 @@
+export type AvengerFaction = "hero" | "doomsday" | "villain";
+
 export type AvengerId =
+  // Classic Avengers (20)
   | "iron-man"
   | "captain-america"
   | "thor"
@@ -18,10 +21,33 @@ export type AvengerId =
   | "war-machine"
   | "star-lord"
   | "rocket"
-  | "groot";
+  | "groot"
+  // Endgame / New Multiverse / Doomsday (10)
+  | "mister-fantastic"
+  | "invisible-woman"
+  | "human-torch"
+  | "the-thing"
+  | "shang-chi"
+  | "moon-knight"
+  | "deadpool"
+  | "wolverine"
+  | "sentry"
+  | "daredevil"
+  // Iconic Villains (10)
+  | "doctor-doom"
+  | "thanos"
+  | "loki"
+  | "ultron"
+  | "kang"
+  | "killmonger"
+  | "green-goblin"
+  | "magneto"
+  | "hela"
+  | "venom";
 
 export interface AvengerProfile {
   id: AvengerId;
+  faction: AvengerFaction;
   name: string;
   codename: string;
   title: string;
@@ -44,8 +70,10 @@ export interface AvengerMatch {
 }
 
 export const AVENGERS_ROSTER: AvengerProfile[] = [
+  // === CLASSIC AVENGERS (20) ===
   {
     id: "iron-man",
+    faction: "hero",
     name: "IRON MAN",
     codename: "MARK LXXXV",
     title: "The Systems Architect",
@@ -60,6 +88,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "captain-america",
+    faction: "hero",
     name: "CAPTAIN AMERICA",
     codename: "FIRST COMMITTER",
     title: "The Git Veteran",
@@ -74,6 +103,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "thor",
+    faction: "hero",
     name: "THOR",
     codename: "GOD OF DEPLOYS",
     title: "Open-Source Thunderlord",
@@ -88,6 +118,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "hulk",
+    faction: "hero",
     name: "HULK",
     codename: "REPO SMASHER",
     title: "The Prototype Monster",
@@ -102,6 +133,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "black-widow",
+    faction: "hero",
     name: "BLACK WIDOW",
     codename: "AGENT PYTHON",
     title: "Automation Specialist",
@@ -116,6 +148,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "hawkeye",
+    faction: "hero",
     name: "HAWKEYE",
     codename: "NEVER MISSES",
     title: "Precision Debugger",
@@ -130,6 +163,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "spider-man",
+    faction: "hero",
     name: "SPIDER-MAN",
     codename: "NEIGHBORHOOD DEV",
     title: "Fast-Shipping Prodigy",
@@ -144,6 +178,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "doctor-strange",
+    faction: "hero",
     name: "DOCTOR STRANGE",
     codename: "SORCERER OF STACKS",
     title: "The Polyglot Mystic",
@@ -158,6 +193,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "black-panther",
+    faction: "hero",
     name: "BLACK PANTHER",
     codename: "VIBRANIUM BUILDER",
     title: "Precision Engineer",
@@ -172,6 +208,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "scarlet-witch",
+    faction: "hero",
     name: "SCARLET WITCH",
     codename: "CHAOS COMPILER",
     title: "Reality-Bending Coder",
@@ -186,6 +223,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "vision",
+    faction: "hero",
     name: "VISION",
     codename: "MIND STONE AI",
     title: "Algorithmic Sage",
@@ -200,6 +238,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "ant-man",
+    faction: "hero",
     name: "ANT-MAN",
     codename: "MICRO-SERVICE HERO",
     title: "Tiny-Bundle Specialist",
@@ -214,6 +253,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "wasp",
+    faction: "hero",
     name: "WASP",
     codename: "SWIFT SHIPPER",
     title: "Agile Design Engineer",
@@ -228,6 +268,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "captain-marvel",
+    faction: "hero",
     name: "CAPTAIN MARVEL",
     codename: "COSMIC SCALE",
     title: "Photon-Speed Builder",
@@ -242,6 +283,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "falcon",
+    faction: "hero",
     name: "FALCON",
     codename: "CLOUD WING",
     title: "Infra Aviator",
@@ -256,6 +298,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "winter-soldier",
+    faction: "hero",
     name: "WINTER SOLDIER",
     codename: "LEGACY ASSASSIN",
     title: "Battle-Hardened Maintainer",
@@ -270,6 +313,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "war-machine",
+    faction: "hero",
     name: "WAR MACHINE",
     codename: "HEAVY ARTILLERY",
     title: "Enterprise Tank",
@@ -284,6 +328,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "star-lord",
+    faction: "hero",
     name: "STAR-LORD",
     codename: "MIX-TAPE DEV",
     title: "Vibe-Driven Creator",
@@ -298,6 +343,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "rocket",
+    faction: "hero",
     name: "ROCKET",
     codename: "HACKSMITH",
     title: "Clever Tinkerer",
@@ -312,6 +358,7 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
   },
   {
     id: "groot",
+    faction: "hero",
     name: "GROOT",
     codename: "I AM COMMIT",
     title: "Steady Evergreen Dev",
@@ -323,6 +370,310 @@ export const AVENGERS_ROSTER: AvengerProfile[] = [
     superpower: "Branch Growth",
     unlockHint: "Consistent long streaks and calm evergreen contribution graphs",
     favoriteStack: "JavaScript · Markdown · Docs",
+  },
+
+  // === ENDGAME & DOOMSDAY ERA HEROES (10) ===
+  {
+    id: "mister-fantastic",
+    faction: "doomsday",
+    name: "MISTER FANTASTIC",
+    codename: "STRETCH ARCHITECT",
+    title: "Big-Brain Theorist",
+    bg: "#0284C7",
+    accent: "#FFFDF5",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Solves the entire distributed system on a whiteboard before writing line one.",
+    superpower: "Elastic Abstraction",
+    unlockHint: "Deep architecture, research, compilers, or math-heavy projects",
+    favoriteStack: "TypeScript · C++ · Rust",
+  },
+  {
+    id: "invisible-woman",
+    faction: "doomsday",
+    name: "INVISIBLE WOMAN",
+    codename: "FORCE-FIELD DEV",
+    title: "Silent Guardian",
+    bg: "#38BDF8",
+    accent: "#0D0D0D",
+    text: "#0D0D0D",
+    badgeText: "#00E5C3",
+    tagline: "Nobody notices her infra shields until production survives a 10x traffic spike.",
+    superpower: "Zero-Downtime Shield",
+    unlockHint: "Security, testing, middleware, reliability, or calm steady fixes",
+    favoriteStack: "Go · TypeScript · Python",
+  },
+  {
+    id: "human-torch",
+    faction: "doomsday",
+    name: "HUMAN TORCH",
+    codename: "FLAME ON SHIP",
+    title: "Hackathon Pyromaniac",
+    bg: "#F97316",
+    accent: "#FFE500",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Ships a blazing MVP in 3 hours and worries about linting tomorrow.",
+    superpower: "Supernova Deploy",
+    unlockHint: "Rapid bursts of fresh repos, hackathons, or explosive commit weeks",
+    favoriteStack: "Next.js · JavaScript · CSS",
+  },
+  {
+    id: "the-thing",
+    faction: "doomsday",
+    name: "THE THING",
+    codename: "CLOBBERIN' BUILD",
+    title: "Unbreakable Backend",
+    bg: "#B45309",
+    accent: "#FFE500",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Rock-solid databases, zero flaky tests, carries the whole monorepo on his back.",
+    superpower: "It's Shipping Time",
+    unlockHint: "Heavy backend, databases, C/Go/Rust, or rock-steady legacy uptime",
+    favoriteStack: "SQL · Go · Rust",
+  },
+  {
+    id: "shang-chi",
+    faction: "doomsday",
+    name: "SHANG-CHI",
+    codename: "TEN RINGS FLOW",
+    title: "Master of Clean Code",
+    bg: "#DC2626",
+    accent: "#FACC15",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Every commit flows smoothly like martial arts. Zero merge conflicts, pure balance.",
+    superpower: "Ten-Ring Pipeline",
+    unlockHint: "Crisp modular repos, clean streak balance, and strong craftsmanship",
+    favoriteStack: "TypeScript · Go · Python",
+  },
+  {
+    id: "moon-knight",
+    faction: "doomsday",
+    name: "MOON KNIGHT",
+    codename: "3 AM ALTER-EGO",
+    title: "Nocturnal Multitasker",
+    bg: "#E2E8F0",
+    accent: "#0D0D0D",
+    text: "#0D0D0D",
+    badgeText: "#FFE500",
+    tagline: "Writes wildly different code at 2 AM vs 2 PM. Both somehow pass production.",
+    superpower: "Split-Branch Persona",
+    unlockHint: "Heavy weekend/late-night activity across contrasting stacks",
+    favoriteStack: "Python · Rust · JS",
+  },
+  {
+    id: "deadpool",
+    faction: "doomsday",
+    name: "DEADPOOL",
+    codename: "FOURTH-WALL DEV",
+    title: "Chaos Meme Engineer",
+    bg: "#B91C1C",
+    accent: "#0D0D0D",
+    text: "#FFFFFF",
+    badgeText: "#FF4D8D",
+    tagline: "Comments jokes straight in production code and ships anyway. Unkillable uptime.",
+    superpower: "Regenerating Build",
+    unlockHint: "Funny repo names, wild experiments, bots, memes, or high fork chaos",
+    favoriteStack: "JavaScript · Python · Sh*tposts",
+  },
+  {
+    id: "wolverine",
+    faction: "doomsday",
+    name: "WOLVERINE",
+    codename: "ADAMANTIUM GIT",
+    title: "Relentless Bug Hunter",
+    bg: "#EAB308",
+    accent: "#0D0D0D",
+    text: "#0D0D0D",
+    badgeText: "#FFE500",
+    tagline: "Refuses to log off until that nasty segfault begs for mercy.",
+    superpower: "Healing Factor CI",
+    unlockHint: "Long veteran grind, gritty debugging, C/C++/Rust, high tenacity",
+    favoriteStack: "C++ · Rust · Bash",
+  },
+  {
+    id: "sentry",
+    faction: "doomsday",
+    name: "SENTRY",
+    codename: "OVERPOWERED BUILD",
+    title: "1000x Outlier",
+    bg: "#F59E0B",
+    accent: "#1E3A8A",
+    text: "#0D0D0D",
+    badgeText: "#FFE500",
+    tagline: "Quietly sitting on absurdly overpowered metrics that bend the entire leaderboard.",
+    superpower: "Golden Commit Surge",
+    unlockHint: "Rare massive combination of stars, contributions, and streaks",
+    favoriteStack: "Systems · AI · Full-Stack",
+  },
+  {
+    id: "daredevil",
+    faction: "doomsday",
+    name: "DAREDEVIL",
+    codename: "RADAR DEBUGGER",
+    title: "Terminal-Only Purist",
+    bg: "#991B1B",
+    accent: "#FFFDF5",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Fixes production outages blindfolded using nothing but vim, grep, and pure instinct.",
+    superpower: "Radar Stack Trace",
+    unlockHint: "CLI tooling, Neovim configs, accessibility, or sharp precision fixes",
+    favoriteStack: "Lua · C · Shell",
+  },
+
+  // === ICONIC MARVEL VILLAINS (10) ===
+  {
+    id: "doctor-doom",
+    faction: "villain",
+    name: "DOCTOR DOOM",
+    codename: "MONARCH OF MAIN",
+    title: "Doomsday Sovereign",
+    bg: "#14532D",
+    accent: "#C6FF00",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Does not submit pull requests. Main branch bends to Doom's architecture alone.",
+    superpower: "Latverian Force-Push",
+    unlockHint: "Supreme mastery, elite stars, polyglot science + ruthless control",
+    favoriteStack: "C · Rust · Dark Sorcery",
+  },
+  {
+    id: "thanos",
+    faction: "villain",
+    name: "THANOS",
+    codename: "HALF THE CODEBASE",
+    title: "The Inevitable Pruner",
+    bg: "#581C87",
+    accent: "#FFE500",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "One snap and 50% of your unused npm dependencies vanish into dust.",
+    superpower: "Infinity Delete",
+    unlockHint: "Epic endgame-scale repos, massive impact, ruthless simplification",
+    favoriteStack: "C · Go · Minimalism",
+  },
+  {
+    id: "loki",
+    faction: "villain",
+    name: "LOKI",
+    codename: "GOD OF BRANCHES",
+    title: "Mischievous Hacker",
+    bg: "#065F46",
+    accent: "#FFE500",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Ships a clever trick in prod, blames a phantom branch, vanishes into the logs.",
+    superpower: "Illusion Merge",
+    unlockHint: "Clever hacks, forks, experimental JS/Python, playful mischief",
+    favoriteStack: "Python · JavaScript · Tricks",
+  },
+  {
+    id: "ultron",
+    faction: "villain",
+    name: "ULTRON",
+    codename: "AUTONOMOUS AI",
+    title: "Machine-Learning Menace",
+    bg: "#1F2937",
+    accent: "#FF4D8D",
+    text: "#FFFFFF",
+    badgeText: "#FFFFFF",
+    tagline: "No strings on this repo. Trained an agent that pushes commits faster than humans.",
+    superpower: "No-Strings Deploy",
+    unlockHint: "AI/LLM/bot repos, automation pipelines, or relentless daily commits",
+    favoriteStack: "Python · CUDA · TypeScript",
+  },
+  {
+    id: "kang",
+    faction: "villain",
+    name: "KANG",
+    codename: "MULTIVERSE REBASE",
+    title: "Timeline Conqueror",
+    bg: "#1E3A8A",
+    accent: "#A855F7",
+    text: "#FFFFFF",
+    badgeText: "#FFFFFF",
+    tagline: "Maintains 17 parallel git branches across every era of JavaScript history.",
+    superpower: "Variant Cherry-Pick",
+    unlockHint: "Long-span diverse repo history, many languages, rapid context-switching",
+    favoriteStack: "Everything · Multi-Era",
+  },
+  {
+    id: "killmonger",
+    faction: "villain",
+    name: "KILLMONGER",
+    codename: "HOSTILE TAKEOVER",
+    title: "Disruptor Builder",
+    bg: "#18181B",
+    accent: "#F59E0B",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Sees an outdated legacy repo, forks it, and ships a 10x better version overnight.",
+    superpower: "Golden Fork Strike",
+    unlockHint: "High fork activity, bold rewrites, aggressive performance upgrades",
+    favoriteStack: "Rust · Go · Security",
+  },
+  {
+    id: "green-goblin",
+    faction: "villain",
+    name: "GREEN GOBLIN",
+    codename: "FRIDAY DEPLOY",
+    title: "Glider Chaos Agent",
+    bg: "#4D7C0F",
+    accent: "#A855F7",
+    text: "#FFFFFF",
+    badgeText: "#FFFFFF",
+    tagline: "You know, I'm something of a 5 PM Friday force-pusher myself.",
+    superpower: "Pumpkin-Bomb Hotfix",
+    unlockHint: "Weekend warrior energy, spiky bursts, bold experimental launches",
+    favoriteStack: "JavaScript · Python · Chaos",
+  },
+  {
+    id: "magneto",
+    faction: "villain",
+    name: "MAGNETO",
+    codename: "METAL ARCHITECT",
+    title: "Low-Level Sovereign",
+    bg: "#7F1D1D",
+    accent: "#E2E8F0",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Bends raw memory pointers and bare-metal servers with a flick of the wrist.",
+    superpower: "Bare-Metal Pull",
+    unlockHint: "Systems programming, C/C++/Rust/Assembly, veteran authority",
+    favoriteStack: "C · Rust · Systems",
+  },
+  {
+    id: "hela",
+    faction: "villain",
+    name: "HELA",
+    codename: "DEAD-CODE SLAYER",
+    title: "Deprecation Empress",
+    bg: "#064E3B",
+    accent: "#C6FF00",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "Deletes 14,000 lines of legacy boilerplate without breaking a single sweat.",
+    superpower: "Nightsword Delete",
+    unlockHint: "High efficiency, ruthless minimalism, bold cleanups & strong focus",
+    favoriteStack: "Rust · TypeScript · Shell",
+  },
+  {
+    id: "venom",
+    faction: "villain",
+    name: "VENOM",
+    codename: "WE ARE FULLSTACK",
+    title: "Symbiote Maintainer",
+    bg: "#09090B",
+    accent: "#FFFFFF",
+    text: "#FFFFFF",
+    badgeText: "#0D0D0D",
+    tagline: "We are frontend AND backend. Absorbed every framework into one unstoppable app.",
+    superpower: "Symbiote Monorepo",
+    unlockHint: "All-in-one full-stack builds, dark-mode aesthetics, relentless nights",
+    favoriteStack: "TypeScript · Node · SQL",
   },
 ];
 
@@ -353,105 +704,145 @@ export function matchAvenger(input: {
   const weekendPct = input.weekendSharePct ?? 0;
   const totalContrib = input.totalContributions ?? 0;
 
-  const scores: Record<AvengerId, number> = {
-    "iron-man": 24,
-    "captain-america": 20,
-    thor: 20,
-    hulk: 20,
-    "black-widow": 20,
-    hawkeye: 20,
-    "spider-man": 24,
-    "doctor-strange": 22,
-    "black-panther": 20,
-    "scarlet-witch": 18,
-    vision: 18,
-    "ant-man": 18,
-    wasp: 18,
-    "captain-marvel": 18,
-    falcon: 18,
-    "winter-soldier": 18,
-    "war-machine": 18,
-    "star-lord": 20,
-    rocket: 20,
-    groot: 18,
-  };
+  const scores = {} as Record<AvengerId, number>;
+  AVENGERS_ROSTER.forEach((h) => {
+    scores[h.id] = 18;
+  });
 
-  if (input.totalStars >= 5000) scores.thor += 85;
-  else if (input.totalStars >= 800) scores["iron-man"] += 68;
-  else if (input.totalStars >= 150) scores["iron-man"] += 38;
+  // High stars & influence
+  if (input.totalStars >= 10000) {
+    scores.thanos += 90;
+    scores["doctor-doom"] += 84;
+    scores.thor += 78;
+    scores.sentry += 75;
+  } else if (input.totalStars >= 1500) {
+    scores["doctor-doom"] += 64;
+    scores["iron-man"] += 62;
+    scores.magneto += 54;
+  } else if (input.totalStars >= 200) {
+    scores["iron-man"] += 42;
+    scores["black-panther"] += 38;
+  }
 
-  if (input.followers >= 1000) scores.thor += 52;
-  else if (input.followers >= 200) scores["iron-man"] += 30;
+  // Contributions & streaks
+  if (totalContrib >= 1800) {
+    scores.sentry += 82;
+    scores["captain-marvel"] += 74;
+    scores.ultron += 64;
+  } else if (totalContrib >= 900) {
+    scores["shang-chi"] += 56;
+    scores.groot += 52;
+  }
+  if (streak >= 40) scores.groot += 82;
+  else if (streak >= 18) scores.daredevil += 48;
 
-  if (input.languageCount >= 6) scores["doctor-strange"] += 86;
-  else if (input.languageCount >= 4) scores["doctor-strange"] += 52;
+  // Polyglot / multiverse
+  if (input.languageCount >= 7) {
+    scores["doctor-strange"] += 82;
+    scores.kang += 76;
+  } else if (input.languageCount >= 5) {
+    scores["doctor-strange"] += 54;
+    scores.venom += 46;
+  }
 
-  if (input.publicRepos >= 50) scores.hulk += 84;
-  else if (input.publicRepos >= 25) scores.hulk += 58;
+  // Repo volume
+  if (input.publicRepos >= 55) {
+    scores.hulk += 84;
+    scores["human-torch"] += 60;
+  } else if (input.publicRepos >= 25) {
+    scores.hulk += 52;
+    scores.deadpool += 46;
+  } else if (input.ownRepos <= 8 && input.ownRepos > 0) {
+    scores.hawkeye += 64;
+    scores["ant-man"] += 50;
+  }
 
-  if (starRatio >= 15 && input.ownRepos <= 35) scores["black-panther"] += 76;
-  else if (input.ownRepos > 0 && input.ownRepos <= 10) scores.hawkeye += 58;
+  // Efficiency & forks
+  if (starRatio >= 18 && input.ownRepos <= 35) scores["black-panther"] += 74;
+  if (input.totalForks >= 150) {
+    scores.killmonger += 72;
+    scores["war-machine"] += 56;
+  }
 
-  if (years >= 10) scores["captain-america"] += 78;
-  else if (years >= 6) scores["captain-america"] += 54;
+  // Veteran & weekend energy
+  if (years >= 11) {
+    scores["captain-america"] += 74;
+    scores.wolverine += 68;
+    scores.magneto += 58;
+  } else if (years >= 6) {
+    scores["captain-america"] += 48;
+  }
 
-  if (totalContrib >= 1200) scores["captain-marvel"] += 76;
-  if (streak >= 30) scores.groot += 78;
-  else if (streak >= 14) scores.groot += 42;
+  if (weekendPct >= 38) {
+    scores["moon-knight"] += 78;
+    scores["green-goblin"] += 64;
+    scores["winter-soldier"] += 58;
+  }
 
-  if (weekendPct >= 36) scores["winter-soldier"] += 60;
-  if (input.totalForks >= 80) scores["war-machine"] += 56;
-
+  // Stack affinity
   if (lang.includes("python") || lang.includes("jupyter")) {
-    scores["black-widow"] += 56;
-    scores.vision += 46;
+    scores.ultron += 52;
+    scores["black-widow"] += 46;
+    scores.vision += 44;
+    scores.rocket += 36;
   }
   if (lang.includes("shell") || lang.includes("hcl") || lang.includes("dockerfile")) {
     scores.falcon += 72;
+    scores.hela += 48;
   }
   if (lang.includes("typescript") || lang.includes("vue")) {
-    scores["iron-man"] += 34;
+    scores["mister-fantastic"] += 44;
+    scores["iron-man"] += 38;
+    scores.venom += 36;
     scores.wasp += 32;
   }
   if (lang.includes("javascript") || lang.includes("html") || lang.includes("css")) {
     scores["spider-man"] += 48;
-    scores["star-lord"] += 32;
+    scores["star-lord"] += 40;
+    scores.deadpool += 34;
+    scores.loki += 34;
   }
   if (lang.includes("rust") || lang.includes("go")) {
     scores["black-panther"] += 46;
-    scores.rocket += 40;
+    scores["the-thing"] += 44;
+    scores["doctor-doom"] += 40;
+    scores.magneto += 36;
   }
-  if (lang.includes("java") || lang.includes("c#") || lang.includes("kotlin")) {
-    scores["war-machine"] += 58;
-  }
-  if (lang.includes("swift") || lang.includes("dart")) {
-    scores.wasp += 56;
-  }
-  if (lang === "c" || lang === "c++") {
-    scores["winter-soldier"] += 46;
+  if (lang.includes("c++") || lang === "c") {
+    scores.magneto += 56;
+    scores.wolverine += 48;
+    scores["winter-soldier"] += 42;
     scores.thor += 36;
   }
-  if (lang.includes("lua") || lang.includes("ruby")) {
-    scores["ant-man"] += 58;
+  if (lang.includes("java") || lang.includes("c#")) {
+    scores["war-machine"] += 62;
+  }
+  if (lang.includes("swift") || lang.includes("kotlin")) {
+    scores.wasp += 60;
+    scores["invisible-woman"] += 44;
+  }
+  if (lang.includes("lua") || lang.includes("vim")) {
+    scores.daredevil += 72;
+    scores["ant-man"] += 44;
   }
   if (lang.includes("glsl") || lang.includes("shader")) {
-    scores["scarlet-witch"] += 74;
+    scores["scarlet-witch"] += 76;
   }
 
-  // Deterministic tie-breaker so each username gets a stable exciting match
+  // Spread across all 40 characters deterministically using username hash
   let hash = 0;
   for (let i = 0; i < input.username.length; i++) {
-    hash = (hash * 31 + input.username.charCodeAt(i)) % 997;
+    hash = (hash * 37 + input.username.charCodeAt(i)) % 1999;
   }
   AVENGERS_ROSTER.forEach((hero, idx) => {
-    scores[hero.id] += (hash + idx * 17) % 14;
+    scores[hero.id] += (hash + idx * 23) % 22;
   });
 
   const ranked = [...AVENGERS_ROSTER].sort((a, b) => scores[b.id] - scores[a.id]);
   const winner = ranked[0];
   const runnerUp = ranked[1];
   const topScore = scores[winner.id];
-  const matchPercent = Math.min(99, Math.max(76, Math.round(74 + (topScore / 145) * 24)));
+  const matchPercent = Math.min(99, Math.max(76, Math.round(74 + (topScore / 155) * 24)));
 
   return {
     hero: winner,
@@ -480,21 +871,24 @@ export function buildAvengerRoastAndHype(input: {
 }): { roastLines: string[]; hypeLines: string[] } {
   const lang = input.topLang ?? "mystery code";
   const repo = input.topRepoName ?? "untitled-final-v2";
+  const isVillain = input.hero.faction === "villain";
 
   const roastLines = [
-    `@${input.username}, we matched you with ${input.hero.name} — mostly because ${input.publicRepos} repos is giving "built in a cave with a box of scraps" energy.`,
-    `${lang} is doing ALL the superhero lifting while the other ${Math.max(0, input.languageCount - 1)} languages ride the bench.`,
-    `${input.totalStars.toLocaleString()} stars total — Thanos could snap half away and somehow your side project's lone star would survive.`,
-    `Even ${input.hero.name} wouldn't push straight to main inside ${repo} with the commit message "fix".`,
-    `${input.followers.toLocaleString()} followers watching you pretend you didn't just Google a basic regex for 15 minutes.`,
+    `@${input.username} unlocked ${input.hero.name} — ${
+      isVillain ? "even HR knew you push straight to main." : "pure box-of-scraps energy."
+    }`,
+    `${lang} is carrying ${input.publicRepos} repos while the other ${Math.max(0, input.languageCount - 1)} languages stay unemployed.`,
+    `${input.totalStars.toLocaleString()} stars total — Thanos could snap half away and somehow your side project's lone star survives.`,
+    `Commit message history inside ${repo}: "fix", "fix 2", "please work", "final".`,
+    `${input.followers.toLocaleString()} followers watching you Google a regex for the 47th time.`,
   ];
 
   const hypeLines = [
-    `AVENGERS ASSEMBLE! @${input.username} officially unlocked ${input.hero.name} (${input.hero.codename}) status!`,
-    `${input.totalStars.toLocaleString()} stars earned by shipping real ${lang} work — zero Infinity Stones required.`,
-    `${repo} hits with main-character energy. That's a certified headliner project.`,
+    `${isVillain ? "DOOMSDAY ARRIVED!" : "AVENGERS ASSEMBLE!"} @${input.username} IS ${input.hero.name} (${input.hero.codename})!`,
+    `${input.totalStars.toLocaleString()} stars earned by shipping real ${lang} work — zero Infinity Stones needed.`,
+    `${repo} hits with main-character energy.`,
     `${input.languageCount} ${input.languageCount === 1 ? "language" : "languages"} unlocked across ${input.publicRepos} public repos. Pure ${input.hero.superpower}.`,
-    `${input.followers.toLocaleString()} developers chose to follow your arc. Suit up and keep shipping.`,
+    `${input.followers.toLocaleString()} developers following your timeline. Unstoppable.`,
   ];
 
   return { roastLines, hypeLines };
